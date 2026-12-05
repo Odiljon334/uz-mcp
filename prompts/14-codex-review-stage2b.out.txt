@@ -1,0 +1,9 @@
+- **BUG** [validate.ts:225](/root/uz-mcp/src/lib/validate.ts:225) `(+998) 70 202 01 99` → rejected for plus placement → `+998702020199`. Reproduces in both versions. [Published contact](https://raqobat.gov.uz/en/)
+- **BUG** [validate.ts:390](/root/uz-mcp/src/lib/validate.ts:390) `31210932040247` with a `Date` from `node:vm` set to `1993-10-11T18:00Z` → accepted → reject as future. The staged version honored the supplied clock.
+- **BUG** [validate.ts:390](/root/uz-mcp/src/lib/validate.ts:390) `31210932040247` with `new Proxy(new Date(), {})` → `TypeError` → return a validation result.
+- **BUG** [validate.ts:394](/root/uz-mcp/src/lib/validate.ts:394) `31210932040247` with `new Date('+010000-01-01')` → rejected as future → accept. Reproduces in both versions.
+- **NIT** [validate.ts:58](/root/uz-mcp/src/lib/validate.ts:58) `+998 70 935-13-50` → valid, Uzmobile → valid, Tashkent Region landline. [Bekabad contact](https://gov.uz/en/bekobod/contacts), [ITU plan](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000E10002PDFE.pdf)
+
+All five original repros passed, including `00 998`, Unicode dialing, both carrier examples, Tashkent midnight and null/invalid clocks, and `ß` rejection. All 92,042 generated PINFL cases for valid 1900–2025 dates and both sexes passed, including leap days. AA/AB/AC/AD/FA/KA passed. All 92 tests and typecheck passed.
+
+**FIX-REQUIRED**

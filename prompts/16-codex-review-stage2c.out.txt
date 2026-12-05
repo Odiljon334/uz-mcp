@@ -1,0 +1,4 @@
+- **Regression.** `(+99) 8 90 123 45 67` was rejected by the staged validator. The working tree accepts it as `+998901234567`. The parenthesized-plus exception should require `(+998)`. [validate.ts](/root/uz-mcp/src/lib/validate.ts:231)
+- All three requested fixes passed for the specified inputs. The earlier phone, PINFL, and passport probes passed, including 92,042 generated PINFL cases. All 94 tests and typecheck passed.
+
+**FIX-REQUIRED**

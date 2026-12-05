@@ -1,0 +1,13 @@
+- **BUG** [validate.ts:127](/root/uz-mcp/src/lib/validate.ts:127) — `00 998 93 410 81 23` → rejected → normalize to `+998934108123`. `00 998` is a documented dialing format. [Mobiuz](https://mobi.uz/en/uslugi/other/9-digit-dialing/), [Ucell](https://ucell.uz/en/information/how_to_call)
+- **BUG** [validate.ts:115](/root/uz-mcp/src/lib/validate.ts:115) — `+998 ٩٣ ٤١٠ ٨١ ٢٣` → rejected → normalize to `+998934108123`. Google also accepts full-width digits and nonbreaking hyphens. [libphonenumber parser](https://github.com/google/libphonenumber/blob/master/java/libphonenumber/src/com/google/i18n/phonenumbers/PhoneNumberUtil.java)
+- **WRONG-FACT** [validate.ts:83](/root/uz-mcp/src/lib/validate.ts:83) — `+998 70 070 07 70` → Tashkent landline → Uztelecom mobile. The listed 16 mobile codes broadly match Google’s carrier data, which also includes `70` and longer MobiUZ prefixes such as `9986135`. [Uztelecom](https://uztelecom.uz/en/news/news/uztelecom-introduces-a-new-operator-code-plus998-70/), [Google carrier data](https://raw.githubusercontent.com/google/libphonenumber/master/resources/carrier/en/998.txt)
+- **BUG** [validate.ts:281](/root/uz-mcp/src/lib/validate.ts:281) — `50612261230011` at `2026-12-05T20:00Z` → “future” → valid on December 6 in Uzbekistan. A `null` clock throws, and `Invalid Date` lets future dates pass. Both should return a validation result. [Resolution 177](https://lex.uz/docs/5955669), [ITU UTC+05](https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000E10002PDFE.pdf)
+- **BUG** [validate.ts:437](/root/uz-mcp/src/lib/validate.ts:437) — `ß1234567` → accepted as `SS1234567` → reject the one-letter series. [Stage 2 prompt](/root/uz-mcp/prompts/11-agy-stage2.md:6)
+
+**Verified** — PINFL `7,3,1` mod 10 gives `7` for `31210932040247` and `0` for `40201902050010`. Values `1/2`, `3/4`, `5/6` mean male/female for 1800–1899, 1900–1999, 2000–2099 respectively. All 1900–2025 calendar dates and six requested passport series passed probes. [Resolution 177](https://lex.uz/docs/5955669)
+
+STIR `2/3` is supported by tax guidance and official records. Repealed Resolution 130 listed `2` and reserved `3`. [Tax guidance](https://data.nalog.ru/html/sites/www.340fzreport.nalog.ru/doc/sng_tin_23122020.pdf#page=21), [Official records](https://lex.uz/files/8242635.pdf#page=14), [Resolution 130](https://lex.uz/docs/499477)
+
+87 tests passed with the threads pool. Typecheck passed.
+
+**FIX-REQUIRED**

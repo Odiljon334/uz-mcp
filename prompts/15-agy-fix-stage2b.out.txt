@@ -1,0 +1,11 @@
+Running `npm test`, `npm run typecheck`, and `git status` — waiting for `typecheck` to complete.
+### Changes
+- [src/lib/validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L36-L41), [src/lib/validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L59-L64), [src/lib/validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L279-L289): Updated `PhoneCodeEntry` with `"unknown"` and optional `warning`, set code `"70"` to `{ type: "unknown", operator: "Uztelecom", region: null, warning: "code 70 is shared by mobile and Tashkent region landlines" }`, and returned `entry.warning` in `warnings`.
+- [src/lib/validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L230-L248): Updated `validatePhone` `+` placement and prefix handling to accept a leading parenthesized country code (`^\(\s*\+\d+\s*\)`), allowing `"(+998) 70 202 01 99"` and `"(998) 90 ..."` while preserving rejection of misplaced `+` and invalid country codes.
+- [src/lib/validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L399-L409): Replaced `now instanceof Date` in `validatePinfl` with `Date.prototype.getTime.call(now)` wrapped in `try/catch`, falling back to `Date.now()` when `now` is nullish, throws (e.g., `Proxy`), or yields a non-finite timestamp.
+- [tests/validate.test.ts](file:///root/uz-mcp/tests/validate.test.ts#L177-L233), [tests/validate.test.ts](file:///root/uz-mcp/tests/validate.test.ts#L453-L466): Added regression tests for `"(+998) 70 202 01 99"` / `"(998) 90 123 45 67"`, code `70` (`+998 70 070 07 70` and `+998 70 935-13-50`), cross-realm `Date` via `node:vm`, and `new Proxy(new Date(), {})`.
+
+### Verification
+- `npm test` (`vitest run`): **PASS** — 3 test files, **94 passed** (`tests/validate.test.ts`: 52, `tests/transliterate.test.ts`: 27, `tests/numberToWords.test.ts`: 15).
+- `npm run typecheck` (`tsc --noEmit`): **PASS** (exit code 0).
+

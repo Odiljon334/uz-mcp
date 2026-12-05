@@ -1,0 +1,29 @@
+Running `npm test && npm run typecheck` — Vitest finished (92/92 passed), waiting for `tsc --noEmit` to finish.
+Fixed all 5 stage-2 review items in [validate.ts](file:///root/uz-mcp/src/lib/validate.ts) with regression tests in [validate.test.ts](file:///root/uz-mcp/tests/validate.test.ts):
+
+1. **`validatePhone` `00 998` international prefix** ([validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L232-L245)):
+   - Added handling for 14-digit inputs without leading `+` starting with `00998`, extracting the 9 national digits and normalizing to `+998XXXXXXXXX`. Rejects `+00 998...` and non-`998` `00` prefixes.
+   - Regression test: `"normalizes 00 998 international prefix to +998"`.
+
+2. **`validatePhone` Unicode `\p{Nd}` digits & separator normalization** ([validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L135-L192)):
+   - Added `normalizePhoneInput` and `unicodeNdToAscii` (binary-searching all 77 Unicode `\p{Nd}` block bases with fallback) to convert any Unicode decimal digits (Arabic-Indic, full-width, etc.) to ASCII `0-9`, normalize `\p{Pd}` + `\u2212` dash variants to `-`, normalize `\s` whitespace variants (`\u00A0`, `\u2007`, `\u202F`, etc.) to space, and normalize full-width `+`, `(`, `)`, `.` before parsing.
+   - Regression test: `"normalizes Unicode decimal digits and dash/space separator variants"`.
+
+3. **Code `70` = Uzmobile mobile + longest-prefix carrier lookup** ([validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L54-L200)):
+   - Moved `"70"` from Tashkent Region landline to mobile `Uzmobile`.
+   - Derived `MOBIUZ_CARRIER_PREFIXES` (all longer `MobiUZ` prefixes under `61, 62, 65, 66, 67, 72, 73, 74, 75, 79`) from Google libphonenumber `998.txt` and added `lookupPhoneEntry` matching from longest prefix (`MAX_PHONE_PREFIX_LEN = 5`) down to 2-digit NDC.
+   - Regression test: `"treats code 70 as Uzmobile mobile and matches longer Mobiuz carrier prefixes"`.
+
+4. **`validatePinfl` Asia/Tashkent (UTC+5) & safe `now` fallback** ([validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L287-L393)):
+   - Verified `PINFL_CENTURY_SEX` already maps `1/2` -> 1800s (`century: 19`), `3/4` -> 1900s (`century: 20`), `5/6` -> 2000s (`century: 21`); left unchanged.
+   - Updated `now?: Date | null` handling: falls back to `new Date()` when `now` is `null`, `undefined`, or `Invalid Date`, and computes `todayIso` in `Asia/Tashkent` (`UTC+5`).
+   - Regression test: `"computes today in Asia/Tashkent (UTC+5) and falls back on null or invalid Date"`.
+
+5. **`validatePassport` pre-uppercase validation & length-preserving uppercase** ([validate.ts](file:///root/uz-mcp/src/lib/validate.ts#L524-L570)):
+   - Enforces `/^[A-Za-z]{2}\d{7}$/` right after per-character `CYRILLIC_LOOKALIKES` mapping and before uppercasing, rejecting `ß1234567`, `ﬁ1234567`, `ıA1234567`, `ſA1234567`, etc. Replaced `.toUpperCase()` with `toAsciiUpperPreservingLength`.
+   - Regression test: `"rejects characters whose uppercasing expands or maps into ASCII"`.
+
+**Verification**:
+- `npm test` (`vitest run`): **92 passed / 92 total** across 3 files (`transliterate.test.ts`: 27, `validate.test.ts`: 50, `numberToWords.test.ts`: 15) — **PASS**.
+- `npm run typecheck` (`tsc --noEmit`): **PASS** (exit code 0).
+

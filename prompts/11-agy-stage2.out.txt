@@ -1,0 +1,38 @@
+Running `npm test`, `npm run typecheck`, and `git status` now — waiting for `tsc --noEmit` to finish.
+Stage 2 complete. No commit made; `SPEC.md`, `TODO_PLAN.md`, `KNOWN_ISSUES.md`, and `prompts/` untouched.
+
+### Files Created
+- [validate.ts](file:///root/uz-mcp/src/lib/validate.ts) — pure runtime validators (`validatePhone`, `validatePinfl`, `validateStir`, `validatePassport`)
+- [validate.test.ts](file:///root/uz-mcp/tests/validate.test.ts) — Vitest unit tests (45 tests total across the 4 validators)
+
+### Sources Used
+- **Phone codes (+998):**
+  - ITU-T National Numbering Plan for Uzbekistan (+998, 10.II.2023): `https://www.itu.int/dms_pub/itu-t/oth/02/02/T02020000E10002PDFE.pdf`
+  - Google `libphonenumber` carrier table (`998.txt`): `https://raw.githubusercontent.com/google/libphonenumber/master/resources/carrier/en/998.txt`
+  - Ucell dialing & prefix guide: `https://ucell.uz/en/information/how_to_call`
+  - Wikipedia numbering plan summary: `https://en.wikipedia.org/wiki/Telephone_numbers_in_Uzbekistan`
+- **PINFL / JSHSHIR (14 digits):**
+  - Cabinet of Ministers Resolution No. 177 of 12.04.2022 (`lex.uz`): `https://lex.uz/docs/5955669`
+- **STIR / INN (9 digits):**
+  - Cabinet of Ministers Resolution No. 130 of 11.03.1997 (as amended 27.12.2021): `https://lex.uz/docs/499477`
+  - Tax Code of Uzbekistan, Art. 127: `https://lex.uz/acts/4674893`
+  - Cabinet of Ministers Resolution No. 480 of 05.08.2024: `https://lex.uz/docs/7053329`
+  - LookupTax Uzbekistan guide: `https://www.lookuptax.com/docs/docs/tax-identification-number/uzbekistan-tax-id-guide`
+  - Halpii INN check notes: `https://taxid.halpii.com/uzbekistan-inn-check`
+- **Passport / ID card:**
+  - Presidential Decree No. UP-6065 of 22.09.2020: `https://lex.uz/docs/5015117`
+
+### Verified vs. Unverified Checks
+- **Verified & enforced:**
+  - `validatePhone`: 9-digit national length (`+998...`, `998...`, `9-digit`, `(XX) XXX-XX-XX`, legacy `8` trunk prefix with 9 national digits), 16 mobile operator codes (`20, 33, 50, 77, 80, 87, 88, 90, 91, 92, 93, 94, 95, 97, 98, 99`), 14 geographic PSTN regional codes (`61, 62, 65, 66, 67, 69, 70, 71, 72, 73, 74, 75, 76, 79`), 2 non-geographic fixed/VoIP codes (`55, 78`). Unknown 2-digit codes pass format validation with `type: "unknown"`, `operator: null`, and warning `"unknown operator code"`.
+  - `validatePinfl`: 14 digits, first digit `1–6` (`19`/`20`/`21` century + `male`/`female`), real calendar `DDMMYY` check, non-future date check, and official PKM No. 177 mod-10 checksum with repeating weights `[7, 3, 1]` (`checksumVerified: true`, verified against official examples `31210932040247` and `40201902050010`).
+  - `validateStir` (partial): 9-digit format check and `details.kind = "legal_entity"` for leading digits `2` and `3` (`null` for other leading digits).
+  - `validatePassport`: 2 Latin letters + 7 digits, whitespace removal, case folding to uppercase, and Cyrillic homoglyph normalization (`А, В, С, Е, Н, І, Ј, К, М, О, Р, Ѕ, Т, Х, У` upper/lower).
+- **Unverified (not rejected):**
+  - `validateStir` checksum: State Tax Committee check-digit formula is not publicly documented (`details.checksumVerified = false`, emits warning, format-only validation).
+  - `validateStir` leading digits other than `2`/`3`: `details.kind` returns `null`.
+
+### Verification Results
+- `npm test` (`vitest run`): **PASS** — 3 test files passed, **87 / 87 tests passed** (**45** in [validate.test.ts](file:///root/uz-mcp/tests/validate.test.ts): `validatePhone` 12, `validatePinfl` 11, `validateStir` 11, `validatePassport` 11; plus 27 in `transliterate.test.ts` and 15 in `numberToWords.test.ts`).
+- `npm run typecheck` (`tsc --noEmit`): **PASS** — exit code 0.
+

@@ -1,0 +1,5 @@
+You are the reviewer for uz-mcp (read-only: do NOT modify files). Stage 2 is uncommitted: src/lib/validate.ts, tests/validate.test.ts (git status). Task prompt: prompts/11-agy-stage2.md. Coder report with claimed sources: prompts/11-agy-stage2.out.txt.
+1. FACT-CHECK the claims that matter most (use the cited sources / web): PINFL check-digit algorithm (weights 7,3,1 mod 10 — verify it against the cited lex.uz resolution and the two example numbers), PINFL first-digit meaning (which values exist), mobile operator code list vs Google libphonenumber 998 data, legal-entity STIR rule (first digit 2/3).
+2. BUGS: false rejects of valid real-world input are the worst failure (e.g. valid phone formats, PINFL of people born 1900-2025, Feb 29 leap years, passport series like AA/AB/AC/AD/FA/KA). Also crashes on odd input (null-ish, very long strings, unicode digits).
+ACCEPTANCE: PASS if no BUG and no false-reject of valid real data. Missing nice-to-have metadata = NIT.
+Output: findings (BUG/WRONG-FACT/NIT, file:line, input -> actual -> expected, source), then PASS or FIX-REQUIRED. Max 300 words.
