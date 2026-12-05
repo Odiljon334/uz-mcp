@@ -1,0 +1,434 @@
+{
+  "laborCode": {
+    "article": "Mehnat kodeksi 208-modda",
+    "effectiveDate": "2023-04-30",
+    "sourceUrl": "https://lex.uz/docs/6257288"
+  },
+  "previousLaborCode": {
+    "article": "Mehnat kodeksi 131-modda",
+    "verifiedFrom": "2000-01-01",
+    "endDate": "2023-04-29",
+    "sourceUrl": "https://lex.uz/docs/142859"
+  },
+  "fixedHolidays": [
+    {
+      "month": 1,
+      "day": 1,
+      "name_uz": "Yangi yil",
+      "name_uz_cyrl": "Янги йил",
+      "name_ru": "Новый год",
+      "name_en": "New Year's Day",
+      "article": "Mehnat kodeksi 208-modda"
+    },
+    {
+      "month": 3,
+      "day": 8,
+      "name_uz": "Xotin-qizlar kuni",
+      "name_uz_cyrl": "Хотин-қизлар куни",
+      "name_ru": "Международный женский день",
+      "name_en": "International Women's Day",
+      "article": "Mehnat kodeksi 208-modda"
+    },
+    {
+      "month": 3,
+      "day": 21,
+      "name_uz": "Navro'z bayrami",
+      "name_uz_cyrl": "Наврўз байрами",
+      "name_ru": "Праздник Навруз",
+      "name_en": "Navruz",
+      "article": "Mehnat kodeksi 208-modda"
+    },
+    {
+      "month": 5,
+      "day": 9,
+      "name_uz": "Xotira va qadrlash kuni",
+      "name_uz_cyrl": "Хотира ва қадрлаш куни",
+      "name_ru": "День памяти и почестей",
+      "name_en": "Day of Remembrance and Honor",
+      "article": "Mehnat kodeksi 208-modda"
+    },
+    {
+      "month": 9,
+      "day": 1,
+      "name_uz": "Mustaqillik kuni",
+      "name_uz_cyrl": "Мустақиллик куни",
+      "name_ru": "День независимости",
+      "name_en": "Independence Day",
+      "article": "Mehnat kodeksi 208-modda"
+    },
+    {
+      "month": 10,
+      "day": 1,
+      "name_uz": "O'qituvchi va murabbiylar kuni",
+      "name_uz_cyrl": "Ўқитувчи ва мураббийлар куни",
+      "name_ru": "День учителя и наставника",
+      "name_en": "Teachers and Mentors Day",
+      "article": "Mehnat kodeksi 208-modda"
+    },
+    {
+      "month": 12,
+      "day": 8,
+      "name_uz": "O'zbekiston Respublikasi Konstitutsiyasi kuni",
+      "name_uz_cyrl": "Ўзбекистон Республикаси Конституцияси куни",
+      "name_ru": "День Конституции Республики Узбекистан",
+      "name_en": "Constitution Day",
+      "article": "Mehnat kodeksi 208-modda"
+    }
+  ],
+  "verifiedYears": {
+    "2023": {
+      "movableHolidays": [
+        {
+          "date": "2023-04-21",
+          "kind": "ramazon_hayiti",
+          "name_uz": "Ramazon hayiti (Iyd al-Fitr)",
+          "name_uz_cyrl": "Рамазон ҳайити (Ийд ал-Фитр)",
+          "name_ru": "Рамазан хайит (Ийд аль-Фитр)",
+          "name_en": "Eid al-Fitr (Ramazon hayiti)",
+          "decree": "PQ-125 (2023-04-20)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6438129"
+        },
+        {
+          "date": "2023-06-28",
+          "kind": "qurbon_hayiti",
+          "name_uz": "Qurbon hayiti (Iyd al-Adha)",
+          "name_uz_cyrl": "Қурбон ҳайити (Ийд ал-Адҳа)",
+          "name_ru": "Курбан хайит (Ийд аль-Адха)",
+          "name_en": "Eid al-Adha (Qurbon hayiti)",
+          "decree": "PQ-195 (2023-06-19)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6505605"
+        }
+      ],
+      "additionalDays": [
+        {
+          "date": "2023-01-02",
+          "week": "all",
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-01-03",
+          "week": 6,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-03-20",
+          "week": 6,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-03-22",
+          "week": 6,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-04-22",
+          "week": 6,
+          "decree": "PF-58 (2023-04-20)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-04-24",
+          "week": "all",
+          "decree": "PF-58 (2023-04-20)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-06-29",
+          "week": "all",
+          "decree": "PF-100 (2023-06-19)",
+          "sourceUrl": "https://www.lex.uz/en/docs/-6505614?ONDATE=20.06.2023%2000"
+        },
+        {
+          "date": "2023-06-30",
+          "week": "all",
+          "decree": "PF-270 (2022-12-23, as amended by PF-58)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-07-01",
+          "week": 6,
+          "decree": "PF-270 (2022-12-23, as amended by PF-58)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-09-02",
+          "week": 6,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "date": "2023-12-30",
+          "week": 6,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        }
+      ],
+      "transfers": [
+        {
+          "from": "2023-01-07",
+          "to": "2023-01-03",
+          "week": 5,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "from": "2023-03-11",
+          "to": "2023-03-20",
+          "week": 5,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        },
+        {
+          "from": "2023-03-25",
+          "to": "2023-03-22",
+          "week": 5,
+          "decree": "PF-270 (2022-12-23)",
+          "sourceUrl": "https://lex.uz/uz/docs/6324664"
+        }
+      ]
+    },
+    "2024": {
+      "movableHolidays": [
+        {
+          "date": "2024-04-10",
+          "kind": "ramazon_hayiti",
+          "name_uz": "Ramazon hayiti (Iyd al-Fitr)",
+          "name_uz_cyrl": "Рамазон ҳайити (Ийд ал-Фитр)",
+          "name_ru": "Рамазан хайит (Ийд аль-Фитр)",
+          "name_en": "Eid al-Fitr (Ramazon hayiti)",
+          "decree": "PQ-154 (2024-04-08)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6873340"
+        },
+        {
+          "date": "2024-06-16",
+          "kind": "qurbon_hayiti",
+          "name_uz": "Qurbon hayiti (Iyd al-Adha)",
+          "name_uz_cyrl": "Қурбон ҳайити (Ийд ал-Адҳа)",
+          "name_ru": "Курбан хайит (Ийд аль-Адха)",
+          "name_en": "Eid al-Adha (Qurbon hayiti)",
+          "decree": "PQ-216 (2024-06-11)",
+          "sourceUrl": "https://lex.uz/docs/-6965698"
+        }
+      ],
+      "additionalDays": [
+        {
+          "date": "2024-01-02",
+          "week": 6,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-03-22",
+          "week": "all",
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-03-23",
+          "week": 6,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-04-11",
+          "week": "all",
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-04-12",
+          "week": 6,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-06-18",
+          "week": "all",
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-08-31",
+          "week": 6,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-09-03",
+          "week": "all",
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-12-30",
+          "week": 6,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "date": "2024-12-31",
+          "week": "all",
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        }
+      ],
+      "transfers": [
+        {
+          "from": "2024-01-06",
+          "to": "2024-01-02",
+          "week": 5,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "from": "2024-04-13",
+          "to": "2024-04-12",
+          "week": 5,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        },
+        {
+          "from": "2024-12-14",
+          "to": "2024-12-30",
+          "week": 5,
+          "decree": "PF-213 (2023-12-22)",
+          "sourceUrl": "https://lex.uz/uz/docs/-6704048"
+        }
+      ]
+    },
+    "2025": {
+      "movableHolidays": [
+        {
+          "date": "2025-03-30",
+          "kind": "ramazon_hayiti",
+          "name_uz": "Ramazon hayiti (Iyd al-Fitr)",
+          "name_uz_cyrl": "Рамазон ҳайити (Ийд ал-Фитр)",
+          "name_ru": "Рамазан хайит (Ийд аль-Фитр)",
+          "name_en": "Eid al-Fitr (Ramazon hayiti)",
+          "decree": "PQ-124 (2025-03-26)",
+          "sourceUrl": "https://lex.uz/uz/docs/-7447449"
+        },
+        {
+          "date": "2025-06-06",
+          "kind": "qurbon_hayiti",
+          "name_uz": "Qurbon hayiti (Iyd al-Adha)",
+          "name_uz_cyrl": "Қурбон ҳайити (Ийд ал-Адҳа)",
+          "name_ru": "Курбан хайит (Ийд аль-Адха)",
+          "name_en": "Eid al-Adha (Qurbon hayiti)",
+          "decree": "PQ-195 (2025-05-30)",
+          "sourceUrl": "https://lex.uz/uz/docs/-7549345"
+        }
+      ],
+      "additionalDays": [
+        {
+          "date": "2025-01-02",
+          "week": 6,
+          "decree": "PQ-452 (2024-12-24)",
+          "sourceUrl": "https://lex.uz/uz/docs/-7275687?ONDATE=24.12.2025"
+        },
+        {
+          "date": "2025-06-07",
+          "week": 6,
+          "decree": "PQ-195 (2025-05-30)",
+          "sourceUrl": "https://lex.uz/uz/docs/-7549345"
+        },
+        {
+          "date": "2025-12-31",
+          "week": "all",
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        }
+      ],
+      "transfers": [
+        {
+          "from": "2025-01-04",
+          "to": "2025-01-02",
+          "week": 5,
+          "decree": "PQ-452 (2024-12-24)",
+          "sourceUrl": "https://lex.uz/uz/docs/-7275687?ONDATE=24.12.2025"
+        }
+      ]
+    },
+    "2026": {
+      "movableHolidays": [
+        {
+          "date": "2026-03-20",
+          "kind": "ramazon_hayiti",
+          "name_uz": "Ramazon hayiti (Iyd al-Fitr)",
+          "name_uz_cyrl": "Рамазон ҳайити (Ийд ал-Фитр)",
+          "name_ru": "Рамазан хайит (Ийд аль-Фитр)",
+          "name_en": "Eid al-Fitr (Ramazon hayiti)",
+          "decree": "PQ-106 (2026-03-17)",
+          "sourceUrl": "https://lex.uz/uz/doc-passport/-8090629"
+        },
+        {
+          "date": "2026-05-27",
+          "kind": "qurbon_hayiti",
+          "name_uz": "Qurbon hayiti (Iyd al-Adha)",
+          "name_uz_cyrl": "Қурбон ҳайити (Ийд ал-Адҳа)",
+          "name_ru": "Курбан хайит (Ийд аль-Адха)",
+          "name_en": "Eid al-Adha (Qurbon hayiti)",
+          "decree": "PQ-194 (2026-05-20)",
+          "sourceUrl": "https://lex.uz/uz/docs/-8212928"
+        }
+      ],
+      "additionalDays": [
+        {
+          "date": "2026-01-02",
+          "week": "all",
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        },
+        {
+          "date": "2026-01-03",
+          "week": 6,
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        },
+        {
+          "date": "2026-05-28",
+          "week": "all",
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        },
+        {
+          "date": "2026-05-29",
+          "week": "all",
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        },
+        {
+          "date": "2026-05-30",
+          "week": 6,
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        },
+        {
+          "date": "2026-08-31",
+          "week": "all",
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        },
+        {
+          "date": "2026-12-31",
+          "week": 6,
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        }
+      ],
+      "transfers": [
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-31",
+          "week": 5,
+          "decree": "PF-257 (2025-12-24)",
+          "sourceUrl": "https://www.lex.uz/ru/docs/-7938920"
+        }
+      ]
+    }
+  }
+}

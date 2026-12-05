@@ -1,0 +1,50 @@
+Stage 4 complete (no runtime network calls, no git commit, protected files untouched).
+
+### Files Created
+- [src/data/regions.json](file:///root/uz-mcp/src/data/regions.json)
+- [src/data/calendar.json](file:///root/uz-mcp/src/data/calendar.json)
+- [src/data/SOURCES.md](file:///root/uz-mcp/src/data/SOURCES.md)
+- [src/lib/regions.ts](file:///root/uz-mcp/src/lib/regions.ts) (`listRegions`, `listDistricts`, `findPlace`)
+- [src/lib/calendar.ts](file:///root/uz-mcp/src/lib/calendar.ts) (`getHolidays`, `isWorkingDay`)
+- [tests/regions.test.ts](file:///root/uz-mcp/tests/regions.test.ts)
+- [tests/calendar.test.ts](file:///root/uz-mcp/tests/calendar.test.ts)
+
+### Dataset Counts (`regions.json`)
+- **Total records:** 222
+  - **Regions (`type: "region"`):** 14 (12 viloyat + Qoraqalpog'iston Respublikasi + Toshkent shahri)
+  - **District-level (`type: "district"` / `"city"`):** 208 (177 districts + 31 cities), broken down as:
+    - `1703` Andijon viloyati: 16
+    - `1706` Buxoro viloyati: 13
+    - `1708` Jizzax viloyati: 13
+    - `1710` Qashqadaryo viloyati: 16 (includes `1710240` Ko'kdala tumani)
+    - `1712` Navoiy viloyati: 11 (includes `1712412` G'ozg'on shahri)
+    - `1714` Namangan viloyati: 14 (11 rural districts + Namangan shahri + `1714401365` Davlatobod tumani & `1714401367` Yangi Namangan tumani)
+    - `1718` Samarqand viloyati: 16
+    - `1722` Surxondaryo viloyati: 15 (includes `1722203` Bandixon tumani)
+    - `1724` Sirdaryo viloyati: 11
+    - `1726` Toshkent shahri: 12 (includes `1726292` Yangihayot tumani)
+    - `1727` Toshkent viloyati: 22
+    - `1730` Farg'ona viloyati: 19
+    - `1733` Xorazm viloyati: 13 (includes `1733221` Tuproqqal'a tumani)
+    - `1735` Qoraqalpog'iston Respublikasi: 17 (includes `1735209` Bo'zatov tumani)
+
+### Sources (retrieved 2026-12-05, logged in [SOURCES.md](file:///root/uz-mcp/src/data/SOURCES.md))
+- **SOATO / Regions / Admin Centers:** Uzinfocom / Ministry of Health Digital Health IG (`uzinfocom-org/digital-health-ig`: `RegionsCS - RegionsCS.csv`, `RegionVS - RegionVS.csv`, `RegionsCS.fsh`, `CodeSystemСОАТО.csv`) aligned with `stat.uz` MHOBT/SOATO; Uzbek Cyrillic cross-referenced with `MIMAXUZ/uzbekistan-regions-data` (normalized for updated unit names and Latin-`p` homoglyphs).
+- **Calendar & Decrees (`lex.uz`):**
+  - Labor Code of Uzbekistan, Article 208 (`https://lex.uz/docs/6257288`)
+  - 2023: PF-270, PF-58 (`https://lex.uz/uz/docs/6324664`), PQ-125 (`https://lex.uz/uz/docs/-6438129`), PQ-195 (`https://lex.uz/uz/docs/-6505605`), PF-100 (`https://www.lex.uz/en/docs/-6505614?ONDATE=20.06.2023%2000`)
+  - 2024: PF-213 (`https://lex.uz/uz/docs/-6704048`), PQ-154 (`https://lex.uz/uz/docs/-6873340`), PQ-216 (`https://lex.uz/docs/-6965698`)
+  - 2025: PQ-452 (`https://lex.uz/uz/docs/-7275687?ONDATE=24.12.2025`), PQ-124 (`https://lex.uz/uz/docs/-7447449`), PQ-195 (`https://lex.uz/uz/docs/-7549345`), PF-257 (`https://www.lex.uz/ru/docs/-7938920`)
+  - 2026: PF-257 (`https://www.lex.uz/ru/docs/-7938920`), PQ-106 (`https://lex.uz/uz/doc-passport/-8090629`), PQ-194 (`https://lex.uz/uz/docs/-8212928`)
+
+### Verified vs Unknown
+- **Verified (regions):** All 14 regions and 208 district/city SOATO codes, names in `uz`/`uz_cyrl`/`ru`, `type`, `parent_soato` (omitted on top-level regions), and `admin_center` for regions and rural districts (omitted on cities and urban districts). Unissued codes (e.g. Yangi Toshkent) are omitted.
+- **Verified (calendar):**
+  - The 7 fixed statutory non-working holidays under Labor Code Art. 208 (`01-01`, `03-08`, `03-21`, `05-09`, `09-01` [1 day], `10-01`, `12-08`; `12-31` is not a statutory fixed holiday).
+  - Exact Ramazon hayiti, Qurbon hayiti, additional non-working days, working-day Saturday transfers, and Art. 208 weekend rollovers (differentiated for `week: 5` and `week: 6`) for **2023, 2024, 2025, 2026**.
+- **Unknown (calendar):** For years outside **2023–2026**, `getHolidays(year)` returns `known: false` (`movable.known: false`, `decrees.known: false`), and `isWorkingDay(date)` returns `{ working: null, verified: false }` for non-fixed dates (fixed Art. 208 dates still return `{ working: false, verified: true }`).
+
+### Verification Results
+- `npm test` (`vitest run`): **PASS** — 6 test files passed, **141/141 tests passed** (`tests/regions.test.ts`: 13 passed, `tests/calendar.test.ts`: 14 passed, plus 114 existing tests).
+- `npm run typecheck` (`tsc --noEmit`): **PASS** — exit code 0.
+

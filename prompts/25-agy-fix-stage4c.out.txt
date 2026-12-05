@@ -1,0 +1,14 @@
+Running `npm test`, `npm run typecheck`, and `npm run build` now; waiting for completion.
+Removed all 1996–1999 historical holiday claims and enforced a `2000-01-01` verification floor across the calendar dataset, library logic, docs, and tests.
+
+### Changes
+- [calendar.json](file:///root/uz-mcp/src/data/calendar.json#L7-L78): Replaced `previousLaborCode.effectiveDate` (`"1996-04-01"`) with `verifiedFrom: "2000-01-01"` and removed `effectiveFrom` (`1996-04-01` / `1996-12-27`) from all 7 `fixedHolidays` entries.
+- [calendar.ts](file:///root/uz-mcp/src/lib/calendar.ts#L98-L234): Updated `CalendarData`, `resolveLaborCodeForDate`, `resolveLaborCodeForYear`, and `buildFixedHolidays` to cite `Mehnat kodeksi 131-modda` (`https://lex.uz/docs/142859`) only for `2000-01-01`..`2023-04-29`, `Mehnat kodeksi 208-modda` (`https://lex.uz/docs/6257288`) from `2023-04-30`, and return empty `fixed` / `holidays` (`Unverified (pre-2000)`) and `verified: false` (`working: null`) with no holiday name for dates before `2000-01-01`.
+- [SOURCES.md](file:///root/uz-mcp/src/data/SOURCES.md#L30-L32): Updated the Previous Labor Code Art. 131 section to reflect `2000-01-01`..`2023-04-29` coverage and removed `1996-04-01`, `1996-12-27`, and `Law No. 367-I` notes.
+- [calendar.test.ts](file:///root/uz-mcp/tests/calendar.test.ts#L170-L224): Updated pre-2000 boundary assertions (including `2000-01-01` -> Art. 131, `1990`–`1999` -> `known: false` / `verified: false`) and added a test verifying `1997-05-09` returns `verified: false`, `working: null`, and no holiday name.
+
+### Verification
+- `npm test`: **PASS** — 6 test files passed, **145 / 145 tests passed** (`17` in [calendar.test.ts](file:///root/uz-mcp/tests/calendar.test.ts)).
+- `npm run typecheck`: **PASS** (`tsc --noEmit`, exit code 0).
+- `npm run build`: **PASS** (`tsc`, exit code 0).
+

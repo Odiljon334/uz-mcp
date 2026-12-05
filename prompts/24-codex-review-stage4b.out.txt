@@ -1,0 +1,7 @@
+- **WRONG-FACT** [calendar.json](/root/uz-mcp/src/data/calendar.json:47) verifies May 9, 1996–1998 as “Day of Remembrance and Honor.” Article 131 called it “Victory Day” in those years. [Historical Labor Code](https://lex.uz/docs/145261?ONDATE=01.04.1996)
+- **WRONG-FACT** [calendar.json](/root/uz-mcp/src/data/calendar.json:67) uses the adoption date for Teachers and Mentors Day. Law 367-I took effect January 14, 1997. [Law 367-I](https://lex.uz/docs/57013?ONDATE=14.01.1997)
+- Verified `admin_center` appears only on the 14 regions. All 31 district-level cities matched SIAT, Yettitom was absent, and 10 Russian names matched official sources. Unicode qualifier stripping and all three Sokh queries passed. [SIAT cities](https://siat.stat.uz/data/290/), [SIAT districts](https://siat.stat.uz/data/307/?lang=ru)
+- The 2023 decree attributions, April 30 article switch, and pre-1996 cutoff passed. All 208 district-level entries, the 15 SOATO codes, and eight Hayit dates were preserved.
+- Node engine is `>=20.10`. Typecheck and all 144 tests passed. In-memory build output matched `dist`, and Node loaded both JSON-backed modules.
+
+**FIX-REQUIRED**

@@ -1,0 +1,16 @@
+- **WRONG-FACT** [regions.json:1398](/root/uz-mcp/src/data/regions.json:1398) lists Nurafshon as O‘rta Chirchiq’s center. The district administration is now in Uyg‘ur MFY. [District administration](https://gov.uz/oz/ortachirchiq/contacts)
+- **WRONG-FACT** [regions.json:1416](/root/uz-mcp/src/data/regions.json:1416) lists Yangiyo‘l city as Yangiyo‘l district’s center. The province identifies Gulbahor. [Provincial project brief](https://apisitender.mc.uz/storage/152870/loyiha_pdf/55/9332e19f-2ae5-418f-acaf-9013ed5763fb.pdf#page=5)
+- **WRONG-FACT** [regions.json:504](/root/uz-mcp/src/data/regions.json:504) labels Yettitom a city. It is a `shaharcha`. [Interior Ministry](https://gov.uz/oz/iiv/news/view/5936)
+- **WRONG-FACT** [regions.json:1567](/root/uz-mcp/src/data/regions.json:1567) ships `Сох район`. The official Russian name is `Сохский район`, which currently returns zero matches. [District administration](https://gov.uz/ru/soh/pages/about)
+- **WRONG-FACT** [calendar.json:142](/root/uz-mcp/src/data/calendar.json:142) and [calendar.json:148](/root/uz-mcp/src/data/calendar.json:148) attribute June 30 and July 1, 2023 to PF-100. PF-270 as amended by PF-58 already listed both. PF-100 added June 29. [PF-58](https://lex.uz/uz/acts/-6438140), [PF-100](https://lex.uz/uz/docs/-6505614)
+- **BUG** [calendar.ts:320](/root/uz-mcp/src/lib/calendar.ts:320) verifies modern holidays retroactively, including Independence Day in 1990. Early 2023 fixed holidays cite Article 208, though Article 131 governed until April 30. [Previous Labor Code](https://lex.uz/docs/142859)
+- **BUG** [regions.ts:29](/root/uz-mcp/src/lib/regions.ts:29) uses `\b` for Cyrillic. `findPlace("район Сох")` returns `[]` because the qualifier survives normalization.
+- **BUG** Both JSON imports require Node 20.10+, while [package.json:15](/root/uz-mcp/package.json:15) declares Node ≥20. [Node documentation](https://nodejs.org/download/release/v20.10.0/docs/api/esm.html)
+
+Per-region counts matched: 14 regions, 177 districts, 31 district-level cities. Fifteen sampled SOATO codes matched, including the six named districts. [SIAT](https://siat.stat.uz/data/307/), [Classifier](https://build.fhir.org/ig/uzinfocom-org/digital-health-ig/branches/conceptmap-mapping-corrections/en/CodeSystem-regions-cs.html), [Davlatobod registry](https://ihamkor.uz/uz/subject/b27bb12fd91c24b3f27c6c23cf7c8ef4), [Yangi Namangan registry](https://ihamkor.uz/oz/subject/f3e54658dcc1ee183ffa8801b987e09c)
+
+Article 208’s list, all eight Hayit dates, and the transfer dates matched. PF-257 explicitly covers December 31, 2025. [Article 208](https://lex.uz/docs/6257288), [PF-257](https://lex.uz/uz/docs/-7938920)
+
+Typecheck and 141 tests passed. In-memory TypeScript emit produced both `dist/data` JSON files, and Node 24 loaded both modules.
+
+**FIX-REQUIRED**

@@ -1,0 +1,19 @@
+Running `npm test`, `npm run typecheck`, `npm run build`, and the `dist/lib/regions.js` check now; waiting for completion.
+Stage 4 review findings fixed.
+
+### Changes
+- [regions.json](file:///root/uz-mcp/src/data/regions.json): Removed `admin_center` from all 208 district-level entries (kept only on the 14 top-level regions), which also removed the stale `"Yettitom sh."` reference; verified all 31 `type: "city"` entries are official `17XX4XX` district-level cities (`shahar`) with no `shaharcha`. Fixed `name_ru` on `1730226` (`"Сох район"` → `"Сохский район"`) and caught/fixed `1718233` (`Samarqand tumani` had `"Самаркандская область"` → `"Самаркандский район"`).
+- [regions.ts](file:///root/uz-mcp/src/lib/regions.ts#L28-L30): Replaced `\b` in `SUFFIX_RE` with Unicode-aware `(?<!\p{L})...(?<!\p{L})` (`(?!\p{L})`) lookarounds and the `u` flag so Latin and Cyrillic qualifiers (`tuman/tumani/shahri/shahar/viloyati/район/город/область/туман/тумани/шаҳри/вилояти`, etc.) strip cleanly in any position without breaking substrings like `Шаҳрисабз`.
+- [calendar.json](file:///root/uz-mcp/src/data/calendar.json): Added `previousLaborCode` (`Mehnat kodeksi 131-modda`, `1996-04-01`..`2023-04-29`, `https://lex.uz/docs/142859`) and per-holiday `effectiveFrom` dates (`1996-04-01`, and `1996-12-27` for Oct 1). Re-attributed `2023-06-30` and `2023-07-01` to `PF-270 (2022-12-23, as amended by PF-58)` (`https://lex.uz/uz/docs/6324664`), keeping `2023-06-29` on `PF-100`.
+- [calendar.ts](file:///root/uz-mcp/src/lib/calendar.ts#L169-L220): Resolved Labor Code article and source URL by date (`Art. 208` from `2023-04-30`, `Art. 131` for `1996-04-01`..`2023-04-29`), excluded dates before each holiday's `effectiveFrom` / `1996-04-01` so pre-1996 or non-existent holidays are never verified retroactively.
+- [SOURCES.md](file:///root/uz-mcp/src/data/SOURCES.md): Documented region-only `admin_center`, `shaharcha` exclusion, `Art. 131` (`https://lex.uz/docs/142859`), and the `PF-270`/`PF-58` vs `PF-100` split for June 29–July 1, 2023.
+- [package.json](file:///root/uz-mcp/package.json#L14-L16): Updated `engines.node` to `>=20.10`.
+- [regions.test.ts](file:///root/uz-mcp/tests/regions.test.ts) and [calendar.test.ts](file:///root/uz-mcp/tests/calendar.test.ts): Updated stale district `admin_center` assertion and added regression tests for `Сох`/`Сохский район`/`район Сох`, `Самаркандский район`, Unicode qualifier stripping, `PF-270`/`PF-58` vs `PF-100`, `Art. 131` vs `Art. 208`, `1996-10-01`, and pre-1996 non-retroactivity.
+
+### Verification
+- `npm test`: **PASS** — 6 test files, **144/144 tests passed** (`regions.test.ts` 14, `cbu.test.ts` 20, `transliterate.test.ts` 27, `calendar.test.ts` 16, `validate.test.ts` 52, `numberToWords.test.ts` 15).
+- `npm run typecheck`: **PASS** (exit 0).
+- `npm run build`: **PASS** (exit 0).
+- `node -e "import('./dist/lib/regions.js').then(m=>console.log(m.listRegions().length))"`: **PASS** — printed `14`.
+- `SPEC.md`, `TODO_PLAN.md`, `KNOWN_ISSUES.md`, `prompts/` untouched; no `git commit` performed.
+

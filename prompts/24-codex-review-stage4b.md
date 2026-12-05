@@ -1,0 +1,4 @@
+You are the reviewer for uz-mcp (read-only: do NOT modify files). Narrow re-check of stage 4. Your findings: prompts/22-codex-review-stage4.out.txt. Requested fixes: prompts/23-agy-fix-stage4.md. Changes = `git diff` (staged = before, working tree = after) incl. src/data.
+Verify ONLY: (1) each of the 7 requested fixes is done and correct (spot-check 10 name_ru values against the source, district-level city list, admin_center only on regions, calendar retroactivity rules, 2023 source attribution), (2) no regression: counts (14 regions, district-level total), the 15 SOATO codes and 8 Hayit dates you verified before, build loads JSON.
+ACCEPTANCE: PASS unless a requested fix is wrong/missing, a new wrong fact was introduced, or a regression appeared. Do NOT hunt unrelated new edge cases.
+Output: findings, then PASS or FIX-REQUIRED. Max 180 words.

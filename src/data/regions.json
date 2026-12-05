@@ -1,0 +1,1778 @@
+[
+  {
+    "soato": "1703",
+    "name_uz": "Andijon viloyati",
+    "name_uz_cyrl": "Андижон вилояти",
+    "name_ru": "Андижанская область",
+    "type": "region",
+    "admin_center": "Andijon shahri"
+  },
+  {
+    "soato": "1703202",
+    "name_uz": "Oltinko'l tumani",
+    "name_uz_cyrl": "Олтинкўл тумани",
+    "name_ru": "Алтынкульский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703203",
+    "name_uz": "Andijon tumani",
+    "name_uz_cyrl": "Андижон тумани",
+    "name_ru": "Андижанский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703206",
+    "name_uz": "Baliqchi tumani",
+    "name_uz_cyrl": "Балиқчи тумани",
+    "name_ru": "Балыкчинский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703209",
+    "name_uz": "Bo'ston tumani",
+    "name_uz_cyrl": "Бўстон тумани",
+    "name_ru": "Бостонский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703210",
+    "name_uz": "Buloqboshi tumani",
+    "name_uz_cyrl": "Булоқбоши тумани",
+    "name_ru": "Булокбошинский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703211",
+    "name_uz": "Jalaquduq tumani",
+    "name_uz_cyrl": "Жалақудуқ тумани",
+    "name_ru": "Джалакудукский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703214",
+    "name_uz": "Izboskan tumani",
+    "name_uz_cyrl": "Избоскан тумани",
+    "name_ru": "Избосканский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703217",
+    "name_uz": "Ulug'nor tumani",
+    "name_uz_cyrl": "Улуғнор тумани",
+    "name_ru": "Улугнорский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703220",
+    "name_uz": "Qo'rg'ontepa tumani",
+    "name_uz_cyrl": "Қўрғонтепа тумани",
+    "name_ru": "Коргонтепинский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703224",
+    "name_uz": "Asaka tumani",
+    "name_uz_cyrl": "Асака тумани",
+    "name_ru": "Асакинский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703227",
+    "name_uz": "Marhamat tumani",
+    "name_uz_cyrl": "Марҳамат тумани",
+    "name_ru": "Мархаматский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703230",
+    "name_uz": "Shahrixon tumani",
+    "name_uz_cyrl": "Шаҳрихон тумани",
+    "name_ru": "Шахриханский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703232",
+    "name_uz": "Paxtaobod tumani",
+    "name_uz_cyrl": "Пахтаобод тумани",
+    "name_ru": "Пахтаабадский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703236",
+    "name_uz": "Xo'jaobod tumani",
+    "name_uz_cyrl": "Хўжаобод тумани",
+    "name_ru": "Ходжаабадский район",
+    "type": "district",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703401",
+    "name_uz": "Andijon shahri",
+    "name_uz_cyrl": "Андижон шаҳри",
+    "name_ru": "город Андижан",
+    "type": "city",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1703408",
+    "name_uz": "Xonobod shahri",
+    "name_uz_cyrl": "Хонобод шаҳри",
+    "name_ru": "город Хонобад",
+    "type": "city",
+    "parent_soato": "1703"
+  },
+  {
+    "soato": "1706",
+    "name_uz": "Buxoro viloyati",
+    "name_uz_cyrl": "Бухоро вилояти",
+    "name_ru": "Бухарская область",
+    "type": "region",
+    "admin_center": "Buxoro shahri"
+  },
+  {
+    "soato": "1706204",
+    "name_uz": "Olot tumani",
+    "name_uz_cyrl": "Олот тумани",
+    "name_ru": "Олотский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706207",
+    "name_uz": "Buxoro tumani",
+    "name_uz_cyrl": "Бухоро тумани",
+    "name_ru": "Бухарский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706212",
+    "name_uz": "Vobkent tumani",
+    "name_uz_cyrl": "Вобкент тумани",
+    "name_ru": "Вобкентский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706215",
+    "name_uz": "G'ijduvon tumani",
+    "name_uz_cyrl": "Ғиждувон тумани",
+    "name_ru": "Гиждувонский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706219",
+    "name_uz": "Kogon tumani",
+    "name_uz_cyrl": "Когон тумани",
+    "name_ru": "Когонский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706230",
+    "name_uz": "Qorako'l tumani",
+    "name_uz_cyrl": "Қоракўл тумани",
+    "name_ru": "Каракольский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706232",
+    "name_uz": "Qorovulbozor tumani",
+    "name_uz_cyrl": "Қоровулбозор тумани",
+    "name_ru": "Гаровулбазарский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706240",
+    "name_uz": "Peshku tumani",
+    "name_uz_cyrl": "Пешку тумани",
+    "name_ru": "Пешкунский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706242",
+    "name_uz": "Romitan tumani",
+    "name_uz_cyrl": "Ромитан тумани",
+    "name_ru": "Ромитанский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706246",
+    "name_uz": "Jondor tumani",
+    "name_uz_cyrl": "Жондор тумани",
+    "name_ru": "Джондорский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706258",
+    "name_uz": "Shofirkon tumani",
+    "name_uz_cyrl": "Шофиркон тумани",
+    "name_ru": "Шофирконский район",
+    "type": "district",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706401",
+    "name_uz": "Buxoro shahri",
+    "name_uz_cyrl": "Бухоро шаҳри",
+    "name_ru": "город Бухара",
+    "type": "city",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1706403",
+    "name_uz": "Kogon shahri",
+    "name_uz_cyrl": "Когон шаҳри",
+    "name_ru": "город Каган",
+    "type": "city",
+    "parent_soato": "1706"
+  },
+  {
+    "soato": "1708",
+    "name_uz": "Jizzax viloyati",
+    "name_uz_cyrl": "Жиззах вилояти",
+    "name_ru": "Джизакская область",
+    "type": "region",
+    "admin_center": "Jizzax shahri"
+  },
+  {
+    "soato": "1708201",
+    "name_uz": "Arnasoy tumani",
+    "name_uz_cyrl": "Арнасой тумани",
+    "name_ru": "Арнасойский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708204",
+    "name_uz": "Baxmal tumani",
+    "name_uz_cyrl": "Бахмал тумани",
+    "name_ru": "Бахмальский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708209",
+    "name_uz": "G'allaorol tumani",
+    "name_uz_cyrl": "Ғаллаорол тумани",
+    "name_ru": "Галлаорольский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708212",
+    "name_uz": "Sharof Rashidov tumani",
+    "name_uz_cyrl": "Шароф Рашидов тумани",
+    "name_ru": "Шароф Рашидовский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708215",
+    "name_uz": "Do'stlik tumani",
+    "name_uz_cyrl": "Дўстлик тумани",
+    "name_ru": "Дустликский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708218",
+    "name_uz": "Zomin tumani",
+    "name_uz_cyrl": "Зомин тумани",
+    "name_ru": "Зоминский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708220",
+    "name_uz": "Zarbdor tumani",
+    "name_uz_cyrl": "Зарбдор тумани",
+    "name_ru": "Зарбдорский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708223",
+    "name_uz": "Mirzacho'l tumani",
+    "name_uz_cyrl": "Мирзачўл тумани",
+    "name_ru": "Мирзачольский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708225",
+    "name_uz": "Zafarobod tumani",
+    "name_uz_cyrl": "Зафаробод тумани",
+    "name_ru": "Зафарабадский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708228",
+    "name_uz": "Paxtakor tumani",
+    "name_uz_cyrl": "Пахтакор тумани",
+    "name_ru": "Пахтакорский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708235",
+    "name_uz": "Forish tumani",
+    "name_uz_cyrl": "Фориш тумани",
+    "name_ru": "Форишский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708237",
+    "name_uz": "Yangiobod tumani",
+    "name_uz_cyrl": "Янгиобод тумани",
+    "name_ru": "Янгиабадский район",
+    "type": "district",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1708401",
+    "name_uz": "Jizzax shahri",
+    "name_uz_cyrl": "Жиззах шаҳри",
+    "name_ru": "город Джизак",
+    "type": "city",
+    "parent_soato": "1708"
+  },
+  {
+    "soato": "1710",
+    "name_uz": "Qashqadaryo viloyati",
+    "name_uz_cyrl": "Қашқадарё вилояти",
+    "name_ru": "Кашкадарьинская область",
+    "type": "region",
+    "admin_center": "Qarshi shahri"
+  },
+  {
+    "soato": "1710207",
+    "name_uz": "G'uzor tumani",
+    "name_uz_cyrl": "Ғузор тумани",
+    "name_ru": "Гузорский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710212",
+    "name_uz": "Dehqonobod tumani",
+    "name_uz_cyrl": "Деҳқонобод тумани",
+    "name_ru": "Дехканабадский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710220",
+    "name_uz": "Qamashi tumani",
+    "name_uz_cyrl": "Қамаши тумани",
+    "name_ru": "Камашинский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710224",
+    "name_uz": "Qarshi tumani",
+    "name_uz_cyrl": "Қарши тумани",
+    "name_ru": "Каршинский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710229",
+    "name_uz": "Koson tumani",
+    "name_uz_cyrl": "Косон тумани",
+    "name_ru": "Косонский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710232",
+    "name_uz": "Kitob tumani",
+    "name_uz_cyrl": "Китоб тумани",
+    "name_ru": "Китобский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710233",
+    "name_uz": "Mirishkor tumani",
+    "name_uz_cyrl": "Миришкор тумани",
+    "name_ru": "Миришкорский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710234",
+    "name_uz": "Muborak tumani",
+    "name_uz_cyrl": "Муборак тумани",
+    "name_ru": "Муборакский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710235",
+    "name_uz": "Nishon tumani",
+    "name_uz_cyrl": "Нишон тумани",
+    "name_ru": "Нишонский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710237",
+    "name_uz": "Kasbi tumani",
+    "name_uz_cyrl": "Касби тумани",
+    "name_ru": "Касбийский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710240",
+    "name_uz": "Ko'kdala tumani",
+    "name_uz_cyrl": "Кўкдала тумани",
+    "name_ru": "Кокдалинский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710242",
+    "name_uz": "Chiroqchi tumani",
+    "name_uz_cyrl": "Чироқчи тумани",
+    "name_ru": "Чирокчинский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710245",
+    "name_uz": "Shahrisabz tumani",
+    "name_uz_cyrl": "Шаҳрисабз тумани",
+    "name_ru": "Шахрисабзский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710250",
+    "name_uz": "Yakkabog' tumani",
+    "name_uz_cyrl": "Яккабоғ тумани",
+    "name_ru": "Яккабогский район",
+    "type": "district",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710401",
+    "name_uz": "Qarshi shahri",
+    "name_uz_cyrl": "Қарши шаҳри",
+    "name_ru": "город Карши",
+    "type": "city",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1710405",
+    "name_uz": "Shahrisabz shahri",
+    "name_uz_cyrl": "Шаҳрисабз шаҳри",
+    "name_ru": "город Шахрисабз",
+    "type": "city",
+    "parent_soato": "1710"
+  },
+  {
+    "soato": "1712",
+    "name_uz": "Navoiy viloyati",
+    "name_uz_cyrl": "Навоий вилояти",
+    "name_ru": "Навоийская область",
+    "type": "region",
+    "admin_center": "Navoiy shahri"
+  },
+  {
+    "soato": "1712211",
+    "name_uz": "Konimex tumani",
+    "name_uz_cyrl": "Конимех тумани",
+    "name_ru": "Конимехский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712216",
+    "name_uz": "Qiziltepa tumani",
+    "name_uz_cyrl": "Қизилтепа тумани",
+    "name_ru": "Кизилтепинский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712230",
+    "name_uz": "Navbahor tumani",
+    "name_uz_cyrl": "Навбаҳор тумани",
+    "name_ru": "Навбахорский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712234",
+    "name_uz": "Karmana tumani",
+    "name_uz_cyrl": "Кармана тумани",
+    "name_ru": "Карманинский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712238",
+    "name_uz": "Nurota tumani",
+    "name_uz_cyrl": "Нурота тумани",
+    "name_ru": "Нуратинский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712244",
+    "name_uz": "Tomdi tumani",
+    "name_uz_cyrl": "Томди тумани",
+    "name_ru": "Томдинский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712248",
+    "name_uz": "Uchquduq tumani",
+    "name_uz_cyrl": "Учқудуқ тумани",
+    "name_ru": "Учкудукский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712251",
+    "name_uz": "Xatirchi tumani",
+    "name_uz_cyrl": "Хатирчи тумани",
+    "name_ru": "Хатырчинский район",
+    "type": "district",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712401",
+    "name_uz": "Navoiy shahri",
+    "name_uz_cyrl": "Навоий шаҳри",
+    "name_ru": "город Навои",
+    "type": "city",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712408",
+    "name_uz": "Zarafshon shahri",
+    "name_uz_cyrl": "Зарафшон шаҳри",
+    "name_ru": "город Заравшан",
+    "type": "city",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1712412",
+    "name_uz": "G'ozg'on shahri",
+    "name_uz_cyrl": "Ғозғон шаҳри",
+    "name_ru": "город Гозган",
+    "type": "city",
+    "parent_soato": "1712"
+  },
+  {
+    "soato": "1714",
+    "name_uz": "Namangan viloyati",
+    "name_uz_cyrl": "Наманган вилояти",
+    "name_ru": "Наманганская область",
+    "type": "region",
+    "admin_center": "Namangan shahri"
+  },
+  {
+    "soato": "1714204",
+    "name_uz": "Mingbuloq tumani",
+    "name_uz_cyrl": "Мингбулоқ тумани",
+    "name_ru": "Мингбулокский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714207",
+    "name_uz": "Kosonsoy tumani",
+    "name_uz_cyrl": "Косонсой тумани",
+    "name_ru": "Косонсойский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714212",
+    "name_uz": "Namangan tumani",
+    "name_uz_cyrl": "Наманган тумани",
+    "name_ru": "Наманганский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714216",
+    "name_uz": "Norin tumani",
+    "name_uz_cyrl": "Норин тумани",
+    "name_ru": "Норинский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714219",
+    "name_uz": "Pop tumani",
+    "name_uz_cyrl": "Поп тумани",
+    "name_ru": "Папский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714224",
+    "name_uz": "To'raqo'rg'on tumani",
+    "name_uz_cyrl": "Тўрақўрғон тумани",
+    "name_ru": "Туракурганский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714229",
+    "name_uz": "Uychi tumani",
+    "name_uz_cyrl": "Уйчи тумани",
+    "name_ru": "Уйчинский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714234",
+    "name_uz": "Uchqo'rg'on tumani",
+    "name_uz_cyrl": "Учқўрғон тумани",
+    "name_ru": "Учкурганский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714236",
+    "name_uz": "Chortoq tumani",
+    "name_uz_cyrl": "Чортоқ тумани",
+    "name_ru": "Чортокский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714237",
+    "name_uz": "Chust tumani",
+    "name_uz_cyrl": "Чуст тумани",
+    "name_ru": "Чустский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714242",
+    "name_uz": "Yangiqo'rg'on tumani",
+    "name_uz_cyrl": "Янгиқўрғон тумани",
+    "name_ru": "Янгикурганский район",
+    "type": "district",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714401",
+    "name_uz": "Namangan shahri",
+    "name_uz_cyrl": "Наманган шаҳри",
+    "name_ru": "город Наманган",
+    "type": "city",
+    "parent_soato": "1714"
+  },
+  {
+    "soato": "1714401365",
+    "name_uz": "Davlatobod tumani",
+    "name_uz_cyrl": "Давлатобод тумани",
+    "name_ru": "Давлатободский район",
+    "type": "district",
+    "parent_soato": "1714401"
+  },
+  {
+    "soato": "1714401367",
+    "name_uz": "Yangi Namangan tumani",
+    "name_uz_cyrl": "Янги Наманган тумани",
+    "name_ru": "Янги Наманганский район",
+    "type": "district",
+    "parent_soato": "1714401"
+  },
+  {
+    "soato": "1718",
+    "name_uz": "Samarqand viloyati",
+    "name_uz_cyrl": "Самарқанд вилояти",
+    "name_ru": "Самаркандская область",
+    "type": "region",
+    "admin_center": "Samarqand shahri"
+  },
+  {
+    "soato": "1718203",
+    "name_uz": "Oqdaryo tumani",
+    "name_uz_cyrl": "Оқдарё тумани",
+    "name_ru": "Окдарьинский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718206",
+    "name_uz": "Bulung'ur tumani",
+    "name_uz_cyrl": "Булунғур тумани",
+    "name_ru": "Булунгурский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718209",
+    "name_uz": "Jomboy tumani",
+    "name_uz_cyrl": "Жомбой тумани",
+    "name_ru": "Джомбойский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718212",
+    "name_uz": "Ishtixon tumani",
+    "name_uz_cyrl": "Иштихон тумани",
+    "name_ru": "Иштиханский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718215",
+    "name_uz": "Kattaqo'rg'on tumani",
+    "name_uz_cyrl": "Каттақўрғон тумани",
+    "name_ru": "Каттакурганский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718216",
+    "name_uz": "Qo'shrabot tumani",
+    "name_uz_cyrl": "Қўшработ тумани",
+    "name_ru": "Кошработский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718218",
+    "name_uz": "Narpay tumani",
+    "name_uz_cyrl": "Нарпай тумани",
+    "name_ru": "Нарпайский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718224",
+    "name_uz": "Payariq tumani",
+    "name_uz_cyrl": "Паяриқ тумани",
+    "name_ru": "Паярикский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718227",
+    "name_uz": "Pastdarg'om tumani",
+    "name_uz_cyrl": "Пастдарғом тумани",
+    "name_ru": "Пастдаргомский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718230",
+    "name_uz": "Paxtachi tumani",
+    "name_uz_cyrl": "Пахтачи тумани",
+    "name_ru": "Пахтачинский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718233",
+    "name_uz": "Samarqand tumani",
+    "name_uz_cyrl": "Самарқанд тумани",
+    "name_ru": "Самаркандский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718235",
+    "name_uz": "Nurobod tumani",
+    "name_uz_cyrl": "Нуробод тумани",
+    "name_ru": "Нуробадский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718236",
+    "name_uz": "Urgut tumani",
+    "name_uz_cyrl": "Ургут тумани",
+    "name_ru": "Ургутский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718238",
+    "name_uz": "Toyloq tumani",
+    "name_uz_cyrl": "Тойлоқ тумани",
+    "name_ru": "Тойлакский район",
+    "type": "district",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718401",
+    "name_uz": "Samarqand shahri",
+    "name_uz_cyrl": "Самарқанд шаҳри",
+    "name_ru": "город Самарканд",
+    "type": "city",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1718406",
+    "name_uz": "Kattaqo'rg'on shahri",
+    "name_uz_cyrl": "Каттақўрғон шаҳри",
+    "name_ru": "город Каттакурган",
+    "type": "city",
+    "parent_soato": "1718"
+  },
+  {
+    "soato": "1722",
+    "name_uz": "Surxondaryo viloyati",
+    "name_uz_cyrl": "Сурхондарё вилояти",
+    "name_ru": "Сурхандарьинская область",
+    "type": "region",
+    "admin_center": "Termiz shahri"
+  },
+  {
+    "soato": "1722201",
+    "name_uz": "Oltinsoy tumani",
+    "name_uz_cyrl": "Олтинсой тумани",
+    "name_ru": "Олтинсойский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722202",
+    "name_uz": "Angor tumani",
+    "name_uz_cyrl": "Ангор тумани",
+    "name_ru": "Ангорский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722203",
+    "name_uz": "Bandixon tumani",
+    "name_uz_cyrl": "Бандихон тумани",
+    "name_ru": "Бандихонский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722204",
+    "name_uz": "Boysun tumani",
+    "name_uz_cyrl": "Бойсун тумани",
+    "name_ru": "Байсунский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722207",
+    "name_uz": "Muzrabot tumani",
+    "name_uz_cyrl": "Музработ тумани",
+    "name_ru": "Музработский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722210",
+    "name_uz": "Denov tumani",
+    "name_uz_cyrl": "Денов тумани",
+    "name_ru": "Деновский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722212",
+    "name_uz": "Jarqo'rg'on tumani",
+    "name_uz_cyrl": "Жарқўрғон тумани",
+    "name_ru": "Жаркурганский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722214",
+    "name_uz": "Qumqo'rg'on tumani",
+    "name_uz_cyrl": "Қумқўрғон тумани",
+    "name_ru": "Кумкурганский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722215",
+    "name_uz": "Qiziriq tumani",
+    "name_uz_cyrl": "Қизириқ тумани",
+    "name_ru": "Кизирикский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722217",
+    "name_uz": "Sariosiyo tumani",
+    "name_uz_cyrl": "Сариосиё тумани",
+    "name_ru": "Сариосийский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722220",
+    "name_uz": "Termiz tumani",
+    "name_uz_cyrl": "Термиз тумани",
+    "name_ru": "Термезский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722221",
+    "name_uz": "Uzun tumani",
+    "name_uz_cyrl": "Узун тумани",
+    "name_ru": "Узунский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722223",
+    "name_uz": "Sherobod tumani",
+    "name_uz_cyrl": "Шеробод тумани",
+    "name_ru": "Шерабадский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722226",
+    "name_uz": "Sho'rchi tumani",
+    "name_uz_cyrl": "Шўрчи тумани",
+    "name_ru": "Шорчинский район",
+    "type": "district",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1722401",
+    "name_uz": "Termiz shahri",
+    "name_uz_cyrl": "Термиз шаҳри",
+    "name_ru": "город Термез",
+    "type": "city",
+    "parent_soato": "1722"
+  },
+  {
+    "soato": "1724",
+    "name_uz": "Sirdaryo viloyati",
+    "name_uz_cyrl": "Сирдарё вилояти",
+    "name_ru": "Сырдарьинская область",
+    "type": "region",
+    "admin_center": "Guliston shahri"
+  },
+  {
+    "soato": "1724206",
+    "name_uz": "Oqoltin tumani",
+    "name_uz_cyrl": "Оқолтин тумани",
+    "name_ru": "Околтинский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724212",
+    "name_uz": "Boyovut tumani",
+    "name_uz_cyrl": "Боёвут тумани",
+    "name_ru": "Бойовутский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724216",
+    "name_uz": "Sayxunobod tumani",
+    "name_uz_cyrl": "Сайхунобод тумани",
+    "name_ru": "Сайхунабадский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724220",
+    "name_uz": "Guliston tumani",
+    "name_uz_cyrl": "Гулистон тумани",
+    "name_ru": "Гулистонский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724226",
+    "name_uz": "Sardoba tumani",
+    "name_uz_cyrl": "Сардоба тумани",
+    "name_ru": "Сардобинский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724228",
+    "name_uz": "Mirzaobod tumani",
+    "name_uz_cyrl": "Мирзаобод тумани",
+    "name_ru": "Мирзаабадский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724231",
+    "name_uz": "Sirdaryo tumani",
+    "name_uz_cyrl": "Сирдарё тумани",
+    "name_ru": "Сырдарьинский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724235",
+    "name_uz": "Xovos tumani",
+    "name_uz_cyrl": "Ховос тумани",
+    "name_ru": "Ховосский район",
+    "type": "district",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724401",
+    "name_uz": "Guliston shahri",
+    "name_uz_cyrl": "Гулистон шаҳри",
+    "name_ru": "город Гулистан",
+    "type": "city",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724410",
+    "name_uz": "Shirin shahri",
+    "name_uz_cyrl": "Ширин шаҳри",
+    "name_ru": "город Ширин",
+    "type": "city",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1724413",
+    "name_uz": "Yangiyer shahri",
+    "name_uz_cyrl": "Янгиер шаҳри",
+    "name_ru": "город Янгиер",
+    "type": "city",
+    "parent_soato": "1724"
+  },
+  {
+    "soato": "1726",
+    "name_uz": "Toshkent shahri",
+    "name_uz_cyrl": "Тошкент шаҳри",
+    "name_ru": "город Ташкент",
+    "type": "region",
+    "admin_center": "Toshkent shahri"
+  },
+  {
+    "soato": "1726262",
+    "name_uz": "Uchtepa tumani",
+    "name_uz_cyrl": "Учтепа тумани",
+    "name_ru": "Учтепинский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726264",
+    "name_uz": "Bektemir tumani",
+    "name_uz_cyrl": "Бектемир тумани",
+    "name_ru": "Бектемирский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726266",
+    "name_uz": "Yunusobod tumani",
+    "name_uz_cyrl": "Юнусобод тумани",
+    "name_ru": "Юнусабадский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726269",
+    "name_uz": "Mirzo Ulug'bek tumani",
+    "name_uz_cyrl": "Мирзо Улуғбек тумани",
+    "name_ru": "Мирзо-Улугбекский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726273",
+    "name_uz": "Mirobod tumani",
+    "name_uz_cyrl": "Миробод тумани",
+    "name_ru": "Мирабадский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726277",
+    "name_uz": "Shayxontohur tumani",
+    "name_uz_cyrl": "Шайхонтоҳур тумани",
+    "name_ru": "Шайхонтохурский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726280",
+    "name_uz": "Olmazor tumani",
+    "name_uz_cyrl": "Олмазор тумани",
+    "name_ru": "Алмазарский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726283",
+    "name_uz": "Sergeli tumani",
+    "name_uz_cyrl": "Сергели тумани",
+    "name_ru": "Сергелийский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726287",
+    "name_uz": "Yakkasaroy tumani",
+    "name_uz_cyrl": "Яккасарой тумани",
+    "name_ru": "Яккасарайский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726290",
+    "name_uz": "Yashnobod tumani",
+    "name_uz_cyrl": "Яшнобод тумани",
+    "name_ru": "Яшнабадский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726292",
+    "name_uz": "Yangihayot tumani",
+    "name_uz_cyrl": "Янгиҳаёт тумани",
+    "name_ru": "Янгихайотский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1726294",
+    "name_uz": "Chilonzor tumani",
+    "name_uz_cyrl": "Чилонзор тумани",
+    "name_ru": "Чиланзарский район",
+    "type": "district",
+    "parent_soato": "1726"
+  },
+  {
+    "soato": "1727",
+    "name_uz": "Toshkent viloyati",
+    "name_uz_cyrl": "Тошкент вилояти",
+    "name_ru": "Ташкентская область",
+    "type": "region",
+    "admin_center": "Nurafshon shahri"
+  },
+  {
+    "soato": "1727206",
+    "name_uz": "Oqqo'rg'on tumani",
+    "name_uz_cyrl": "Оққўрғон тумани",
+    "name_ru": "Оккурганский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727212",
+    "name_uz": "Ohangaron tumani",
+    "name_uz_cyrl": "Оҳангарон тумани",
+    "name_ru": "Ахангаронский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727220",
+    "name_uz": "Bekobod tumani",
+    "name_uz_cyrl": "Бекобод тумани",
+    "name_ru": "Бекобадский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727224",
+    "name_uz": "Bo'stonliq tumani",
+    "name_uz_cyrl": "Бўстонлиқ тумани",
+    "name_ru": "Бостонликский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727228",
+    "name_uz": "Bo'ka tumani",
+    "name_uz_cyrl": "Бўка тумани",
+    "name_ru": "Букинский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727233",
+    "name_uz": "Quyi Chirchiq tumani",
+    "name_uz_cyrl": "Қуйичирчиқ тумани",
+    "name_ru": "Куйи-Чирчикский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727237",
+    "name_uz": "Zangiota tumani",
+    "name_uz_cyrl": "Зангиота тумани",
+    "name_ru": "Зангиотский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727239",
+    "name_uz": "Yuqori Chirchiq tumani",
+    "name_uz_cyrl": "Юқоричирчиқ тумани",
+    "name_ru": "Юкори Чирчикский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727248",
+    "name_uz": "Qibray tumani",
+    "name_uz_cyrl": "Қибрай тумани",
+    "name_ru": "Кибрайский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727249",
+    "name_uz": "Parkent tumani",
+    "name_uz_cyrl": "Паркент тумани",
+    "name_ru": "Паркентский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727250",
+    "name_uz": "Piskent tumani",
+    "name_uz_cyrl": "Пискент тумани",
+    "name_ru": "Пскентский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727253",
+    "name_uz": "O'rta Chirchiq tumani",
+    "name_uz_cyrl": "Ўртачирчиқ тумани",
+    "name_ru": "Урта Чирчикский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727256",
+    "name_uz": "Chinoz tumani",
+    "name_uz_cyrl": "Чиноз тумани",
+    "name_ru": "Чиназский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727259",
+    "name_uz": "Yangiyo'l tumani",
+    "name_uz_cyrl": "Янгийўл тумани",
+    "name_ru": "Янгиюльский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727265",
+    "name_uz": "Toshkent tumani",
+    "name_uz_cyrl": "Тошкент тумани",
+    "name_ru": "Ташкентский район",
+    "type": "district",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727401",
+    "name_uz": "Nurafshon shahri",
+    "name_uz_cyrl": "Нурафшон шаҳри",
+    "name_ru": "город Нурафшон",
+    "type": "city",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727404",
+    "name_uz": "Olmaliq shahri",
+    "name_uz_cyrl": "Олмалиқ шаҳри",
+    "name_ru": "город Алмалык",
+    "type": "city",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727407",
+    "name_uz": "Angren shahri",
+    "name_uz_cyrl": "Ангрен шаҳри",
+    "name_ru": "город Ангрен",
+    "type": "city",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727413",
+    "name_uz": "Bekobod shahri",
+    "name_uz_cyrl": "Бекобод шаҳри",
+    "name_ru": "город Бекабад",
+    "type": "city",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727415",
+    "name_uz": "Ohangaron shahri",
+    "name_uz_cyrl": "Оҳангарон шаҳри",
+    "name_ru": "город Ахангаран",
+    "type": "city",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727419",
+    "name_uz": "Chirchiq shahri",
+    "name_uz_cyrl": "Чирчиқ шаҳри",
+    "name_ru": "город Чирчик",
+    "type": "city",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1727424",
+    "name_uz": "Yangiyo'l shahri",
+    "name_uz_cyrl": "Янгийўл шаҳри",
+    "name_ru": "город Янгиюль",
+    "type": "city",
+    "parent_soato": "1727"
+  },
+  {
+    "soato": "1730",
+    "name_uz": "Farg'ona viloyati",
+    "name_uz_cyrl": "Фарғона вилояти",
+    "name_ru": "Ферганская область",
+    "type": "region",
+    "admin_center": "Farg'ona shahri"
+  },
+  {
+    "soato": "1730203",
+    "name_uz": "Oltiariq tumani",
+    "name_uz_cyrl": "Олтиариқ тумани",
+    "name_ru": "Олтиарикский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730206",
+    "name_uz": "Qo'shtepa tumani",
+    "name_uz_cyrl": "Қўштепа тумани",
+    "name_ru": "Коштепинский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730209",
+    "name_uz": "Bag'dod tumani",
+    "name_uz_cyrl": "Бағдод тумани",
+    "name_ru": "Багдадский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730212",
+    "name_uz": "Buvayda tumani",
+    "name_uz_cyrl": "Бувайда тумани",
+    "name_ru": "Бувайдинский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730215",
+    "name_uz": "Beshariq tumani",
+    "name_uz_cyrl": "Бешариқ тумани",
+    "name_ru": "Бешарикский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730218",
+    "name_uz": "Quva tumani",
+    "name_uz_cyrl": "Қува тумани",
+    "name_ru": "Кувинский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730221",
+    "name_uz": "Uchko'prik tumani",
+    "name_uz_cyrl": "Учкўприк тумани",
+    "name_ru": "Учкоприкский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730224",
+    "name_uz": "Rishton tumani",
+    "name_uz_cyrl": "Риштон тумани",
+    "name_ru": "Риштонский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730226",
+    "name_uz": "So'x tumani",
+    "name_uz_cyrl": "Сўх тумани",
+    "name_ru": "Сохский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730227",
+    "name_uz": "Toshloq tumani",
+    "name_uz_cyrl": "Тошлоқ тумани",
+    "name_ru": "Ташлокский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730230",
+    "name_uz": "O'zbekiston tumani",
+    "name_uz_cyrl": "Ўзбекистон тумани",
+    "name_ru": "Узбекистанский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730233",
+    "name_uz": "Farg'ona tumani",
+    "name_uz_cyrl": "Фарғона тумани",
+    "name_ru": "Ферганский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730236",
+    "name_uz": "Dang'ara tumani",
+    "name_uz_cyrl": "Данғара тумани",
+    "name_ru": "Дангаринский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730238",
+    "name_uz": "Furqat tumani",
+    "name_uz_cyrl": "Фурқат тумани",
+    "name_ru": "Фуркатский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730242",
+    "name_uz": "Yozyovon tumani",
+    "name_uz_cyrl": "Ёзёвон тумани",
+    "name_ru": "Езёванский район",
+    "type": "district",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730401",
+    "name_uz": "Farg'ona shahri",
+    "name_uz_cyrl": "Фарғона шаҳри",
+    "name_ru": "город Фергана",
+    "type": "city",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730405",
+    "name_uz": "Qo'qon shahri",
+    "name_uz_cyrl": "Қўқон шаҳри",
+    "name_ru": "город Кокон",
+    "type": "city",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730408",
+    "name_uz": "Quvasoy shahri",
+    "name_uz_cyrl": "Қувасой шаҳри",
+    "name_ru": "город Кувасай",
+    "type": "city",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1730412",
+    "name_uz": "Marg'ilon shahri",
+    "name_uz_cyrl": "Марғилон шаҳри",
+    "name_ru": "город Маргилан",
+    "type": "city",
+    "parent_soato": "1730"
+  },
+  {
+    "soato": "1733",
+    "name_uz": "Xorazm viloyati",
+    "name_uz_cyrl": "Хоразм вилояти",
+    "name_ru": "Хорезмская область",
+    "type": "region",
+    "admin_center": "Urganch shahri"
+  },
+  {
+    "soato": "1733204",
+    "name_uz": "Bog'ot tumani",
+    "name_uz_cyrl": "Боғот тумани",
+    "name_ru": "Боготский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733208",
+    "name_uz": "Gurlan tumani",
+    "name_uz_cyrl": "Гурлан тумани",
+    "name_ru": "Гурланский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733212",
+    "name_uz": "Qo'shko'pir tumani",
+    "name_uz_cyrl": "Қўшкўпир тумани",
+    "name_ru": "Кошкопирский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733217",
+    "name_uz": "Urganch tumani",
+    "name_uz_cyrl": "Урганч тумани",
+    "name_ru": "Ургенчский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733220",
+    "name_uz": "Hazorasp tumani",
+    "name_uz_cyrl": "Ҳазорасп тумани",
+    "name_ru": "Хазараспский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733221",
+    "name_uz": "Tuproqqal'a tumani",
+    "name_uz_cyrl": "Тупроққалъа тумани",
+    "name_ru": "Тупроккалинский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733223",
+    "name_uz": "Xonqa tumani",
+    "name_uz_cyrl": "Хонқа тумани",
+    "name_ru": "Хонкинский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733226",
+    "name_uz": "Xiva tumani",
+    "name_uz_cyrl": "Хива тумани",
+    "name_ru": "Хивинский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733230",
+    "name_uz": "Shovot tumani",
+    "name_uz_cyrl": "Шовот тумани",
+    "name_ru": "Шовотский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733233",
+    "name_uz": "Yangiariq tumani",
+    "name_uz_cyrl": "Янгиариқ тумани",
+    "name_ru": "Янгиарикский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733236",
+    "name_uz": "Yangibozor tumani",
+    "name_uz_cyrl": "Янгибозор тумани",
+    "name_ru": "Янгибазорский район",
+    "type": "district",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733401",
+    "name_uz": "Urganch shahri",
+    "name_uz_cyrl": "Урганч шаҳри",
+    "name_ru": "город Ургенч",
+    "type": "city",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1733406",
+    "name_uz": "Xiva shahri",
+    "name_uz_cyrl": "Хива шаҳри",
+    "name_ru": "город Хива",
+    "type": "city",
+    "parent_soato": "1733"
+  },
+  {
+    "soato": "1735",
+    "name_uz": "Qoraqalpog'iston Respublikasi",
+    "name_uz_cyrl": "Қорақалпоғистон Республикаси",
+    "name_ru": "Республика Каракалпакстан",
+    "type": "region",
+    "admin_center": "Nukus shahri"
+  },
+  {
+    "soato": "1735204",
+    "name_uz": "Amudaryo tumani",
+    "name_uz_cyrl": "Амударё тумани",
+    "name_ru": "Амударьинский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735207",
+    "name_uz": "Beruniy tumani",
+    "name_uz_cyrl": "Беруний тумани",
+    "name_ru": "Берунийский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735209",
+    "name_uz": "Bo'zatov tumani",
+    "name_uz_cyrl": "Бўзатов тумани",
+    "name_ru": "Бозатовский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735211",
+    "name_uz": "Qorao'zak tumani",
+    "name_uz_cyrl": "Қораўзак тумани",
+    "name_ru": "Караозакский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735212",
+    "name_uz": "Kegeyli tumani",
+    "name_uz_cyrl": "Кегейли тумани",
+    "name_ru": "Кегейлинский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735215",
+    "name_uz": "Qo'ng'irot tumani",
+    "name_uz_cyrl": "Қўнғирот тумани",
+    "name_ru": "Конгиротский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735218",
+    "name_uz": "Qonliko'l tumani",
+    "name_uz_cyrl": "Қонликўл тумани",
+    "name_ru": "Конликольский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735222",
+    "name_uz": "Mo'ynoq tumani",
+    "name_uz_cyrl": "Мўйноқ тумани",
+    "name_ru": "Муйнакский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735225",
+    "name_uz": "Nukus tumani",
+    "name_uz_cyrl": "Нукус тумани",
+    "name_ru": "Нукусский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735228",
+    "name_uz": "Taxiatosh tumani",
+    "name_uz_cyrl": "Тахиатош тумани",
+    "name_ru": "Таксиаташский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735230",
+    "name_uz": "Taxtako'pir tumani",
+    "name_uz_cyrl": "Тахтакўпир тумани",
+    "name_ru": "Тахткопирский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735233",
+    "name_uz": "To'rtko'l tumani",
+    "name_uz_cyrl": "Тўрткўл тумани",
+    "name_ru": "Торткульский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735236",
+    "name_uz": "Xo'jayli tumani",
+    "name_uz_cyrl": "Хўжайли тумани",
+    "name_ru": "Ходжалинский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735240",
+    "name_uz": "Chimboy tumani",
+    "name_uz_cyrl": "Чимбой тумани",
+    "name_ru": "Чимбойский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735243",
+    "name_uz": "Shumanay tumani",
+    "name_uz_cyrl": "Шуманай тумани",
+    "name_ru": "Шуманайский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735250",
+    "name_uz": "Ellikqal'a tumani",
+    "name_uz_cyrl": "Элликқалъа тумани",
+    "name_ru": "Элликкалинский район",
+    "type": "district",
+    "parent_soato": "1735"
+  },
+  {
+    "soato": "1735401",
+    "name_uz": "Nukus shahri",
+    "name_uz_cyrl": "Нукус шаҳри",
+    "name_ru": "город Нукус",
+    "type": "city",
+    "parent_soato": "1735"
+  }
+]

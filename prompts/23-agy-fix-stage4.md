@@ -1,0 +1,9 @@
+You are the coder for uz-mcp. Reviewer findings for stage 4: prompts/22-codex-review-stage4.out.txt. Fix with regression tests:
+1. admin_center: REMOVE it from all district-level entries (it changes often and the review found stale values). Keep admin_center only for the 14 top-level regions, verified. Update SOURCES.md accordingly.
+2. Yettitom is a shaharcha, not a district-level city: remove it from the district-level list (dataset scope = regions + tumanlar + district-level cities only). Re-check that every type:'city' entry is a district-level city per SIAT/stat.uz; remove any other shaharcha.
+3. Russian names: use the official form '<adjective> район' (e.g. 'Сохский район', not 'Сох район'). Re-check ALL name_ru for this pattern against the source; where unsure, keep the source form. findPlace must match both the bare stem and the official form ('Сох', 'Сохский район', 'район Сох').
+4. regions.ts normalization: do not use \b with Cyrillic; strip qualifiers (tuman/tumani/shahri/shahar/viloyati/район/город/область/туман/тумани/шаҳри/вилояти) as whole words using Unicode-aware boundaries (\p{L} lookarounds with the u flag), in any position.
+5. calendar 2023 sources: June 30 and July 1 2023 -> PF-270 as amended by PF-58; June 29 2023 -> PF-100.
+6. calendar: the current Labor Code (Art. 208) is in force from 2023-04-30. For dates before that, cite the previous Labor Code Art. 131 (https://lex.uz/docs/142859) for the holidays it listed; for years before 1996 (or before the holiday existed, e.g. Sep 1 before 1991, Dec 8 before 1992) return verified:false / not a holiday — never verify a holiday retroactively.
+7. package.json engines: node >=20.10.
+Run npm test, npm run typecheck and npm run build, then `node -e "import('./dist/lib/regions.js').then(m=>console.log(m.listRegions().length))"` must print 14. Do NOT git commit. Do not touch SPEC.md, TODO_PLAN.md, KNOWN_ISSUES.md, prompts/. Print changes, test count, pass/fail.
