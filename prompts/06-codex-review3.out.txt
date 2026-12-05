@@ -1,0 +1,11 @@
+- **BUG** [transliterate.ts:146](/root/uz-mcp/src/lib/transliterate.ts:146) — `‘tog‘ yonbag‘ri’` → `‘тог‘ ёнбағри’` → `‘тоғ ёнбағри’`. Quote lookahead stops at the next letter modifier.
+- **BUG** [transliterate.ts:183](/root/uz-mcp/src/lib/transliterate.ts:183) — `‘ulug‘ zot’` → `‘улуг‘ зот’` → `‘улуғ зот’`. The word list misses `ulug‘`. [Uzbek spelling rules](https://www.lex.uz/uz/docs/-1625271)
+- **BUG** [transliterate.ts:163](/root/uz-mcp/src/lib/transliterate.ts:163) — `‘TOG’ — tog' etagidagi qishloq.` → `‘ТОҒ — тог' этагидаги қишлоқ.` → `‘ТОГ’ — тоғ этагидаги қишлоқ.` The new lookahead consumes the closing quote.
+- **BUG** [transliterate.ts:392](/root/uz-mcp/src/lib/transliterate.ts:392) — `‘bobo\nva bobo’` → `‘бобо\nва бобў` → `‘бобо\nва бобо’`.
+- **BUG** [translitExceptions.ts:188](/root/uz-mcp/src/lib/translitExceptions.ts:188) — `aksiyamizda` → `аксиямизда` → `акциямизда`; `obyektimizdir` → `обьектимиздир` → `объектимиздир`. Both worked in the staged version. [Attested `акциямиздаги`](https://www.diktant.uz/faq)
+- **BUG** [translitExceptions.ts:163](/root/uz-mcp/src/lib/translitExceptions.ts:163) — `podYezd` → `подЪезд` → `подъЕзд`. Mixed-case mapping capitalizes the inserted hard sign.
+- **NIT** [translitExceptions.ts:5](/root/uz-mcp/src/lib/translitExceptions.ts:5) — Dictionary candidates `kompyuter` → `компютер` → `компьютер`; `shpris` → `шприс` → `шприц`.
+
+All 12 probes covering the round-two findings matched expectations. Typecheck, all 39 tests, and number boundary probes passed.
+
+**FIX-REQUIRED**

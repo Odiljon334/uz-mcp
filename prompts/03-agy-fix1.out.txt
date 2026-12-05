@@ -1,0 +1,27 @@
+All 5 review findings are fixed and verified. No git commit was made, and `SPEC.md`, `TODO_PLAN.md`, and `prompts/` were left untouched.
+
+### Changes per finding
+
+1. **Quoted text (`'bobo'` -> `'бобо'`)** — [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts)
+   - Tracked single-quote state (`inQuote`) in `latinToCyrillicInternal` with `isApostropheForOG` and `extractLatinWordEnd`.
+   - When an apostrophe follows `o`/`g` (or `y+o`) at a closing quote boundary (`inQuote` is true and the next character is not a letter or apostrophe), it is preserved as punctuation instead of turning into `ў`/`ғ`. Unquoted `bog'`, `tog'`, `obro'` and internal apostrophes like `'Yangi O'zbekiston'` and `'yo'l'` continue to convert normally.
+
+2. **Uppercase `Ъ` (`MAS'UL` -> `МАСЪУЛ`)** — [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts)
+   - Updated internal apostrophe handling in `latinToCyrillicInternal` to output `Ъ` when both surrounding letters (`prevChar` and `next`) are uppercase, and `ъ` otherwise.
+
+3. **Cyrillic `ц` -> Latin (`цирк`->`sirk`, `абзац`->`abzas`, `лицей`->`litsey`, `милиция`->`militsiya`)** — [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts)
+   - Updated `cyrillicToLatinInternal` so single `ц` converts to `ts` only after a vowel (`CYRILLIC_VOWELS` or `й`) **and** inside a word (`isCyrillicLetter(next)`), and converts to `s` at word start, after consonants, and at word end.
+
+4. **`ъ` before `е`/`ё`/`ю`/`я` after consonant (`объект`/`субъект` -> `obyekt`/`subyekt`)** — [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts)
+   - Updated `cyrillicToLatinInternal` to drop `ъ` when preceded by a Cyrillic consonant and followed by `е`, `ё`, `ю`, or `я` (the following vowel provides `y...`), while keeping `'` for `таълим` -> `ta'lim`, `масъул` -> `mas'ul`, `аъло` -> `a'lo`.
+
+5. **Exception dictionary for loanwords & months** — [translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts), [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts)
+   - Created [translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts) with longest-stem-first matching, suffix preservation, and `applyStemCase` case preservation.
+   - Covered all 12 Uzbek months (`yanvar`..`dekabr` -> `январ`..`декабр`), `sirk`->`цирк`, `sement`->`цемент`, `atseton`->`ацетон`, `sex`->`цех`, `obyekt`->`объект`, `subyekt`->`субъект`, `militsiya`->`милиция`, `litsey`->`лицей`, `konsert`->`концерт`, `sentner`->`центнер` (plus `abzas`->`абзац`, `aksiya`->`акция`, and `sirka`->`сирка` guard; plus Cyrillic->Latin stems `сентябр`/`сентябрь`->`sentabr` and `октябр`/`октябрь`->`oktabr`).
+   - Added regression tests for all 5 findings and updated the two outdated expectations (`объект`, `абзац`) in [transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts).
+
+### Verification
+
+- `npm test` (`vitest run`): **PASS** — 2 test files, **36/36 tests passed** (`tests/transliterate.test.ts`: 21 passed, `tests/numberToWords.test.ts`: 15 passed).
+- `npm run typecheck` (`tsc --noEmit`): **PASS** (exit code 0).
+

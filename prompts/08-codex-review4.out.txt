@@ -1,0 +1,7 @@
+- **BUG** [transliterate.ts:234](/root/uz-mcp/src/lib/transliterate.ts:234) `Isʼhoq` → `Исҳоқ` → `Исъҳоқ` under rules A and B. The existing tests preserve the `s–h` separator behavior, so the contract needs to account for it.
+- **BUG** [transliterate.ts:129](/root/uz-mcp/src/lib/transliterate.ts:129) `O'збекистон` → `О'збекистон` → `Ўзбекистон`. Rule B’s letter check misses the Cyrillic neighbor.
+- **BUG** [transliterate.ts:455](/root/uz-mcp/src/lib/transliterate.ts:455) Cyrillic → Latin → Cyrillic: `обрў` → `обро'` → expected `обрў`. The reverse conversion emits `obro'`, which rule D reads as punctuation. The staged version preserved the word.
+
+Every Round 3 finding is fixed or covered by rule C. All 41 tests, typecheck, and 16 number probes passed.
+
+**FIX-REQUIRED**

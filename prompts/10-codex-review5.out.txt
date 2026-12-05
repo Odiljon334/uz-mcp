@@ -1,0 +1,6 @@
+- **BUG** `‘bobo’‘bola’` → `‘бобўъбола’` → `‘бобо’‘бола’`. The lookahead consumes both quote marks. Rule D requires `’` to close the first quote and `‘` to open the next. [transliterate.ts:147](/root/uz-mcp/src/lib/transliterate.ts:147)
+- **BUG** `aʼ'lo` → `аъъло` → `аъ'ло`. Rule B allows a second modifier after `o'` or `g'`. The code also converts it after a hard sign. [transliterate.ts:337](/root/uz-mcp/src/lib/transliterate.ts:337)
+
+Round 4 is covered. The `s–h` separator is documented, the `обрў` round-trip passes, and mixed-script input is explicitly out of scope. All 42 tests, typecheck, and 4,014 number and currency probes passed.
+
+**FIX-REQUIRED**

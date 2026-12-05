@@ -1,0 +1,21 @@
+Changes per item:
+
+1. **Quote & modifier handling ([transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts))**:
+   - Separated `MODIFIER_ONLY_APOSTROPHES` (`ʻ` U+02BB, `ʼ` U+02BC) so they always act as letter modifiers (never opening or closing `inQuote`).
+   - Updated `isApostropheForOG` and `extractLatinWordEnd` using `extractCurrentWordLower`, `REAL_OG_END_WORDS`, and `hasClosingQuoteAhead` so `' ʻ ʼ ’ ‘ \`` after `o`/`O`/`g`/`G` act as letter modifiers when followed by a letter/apostrophe, outside quotes, or at word end on real `o'`/`g'` words inside a quoted span with a closing quote ahead — keeping `‘togʻ etagi’` -> `‘тоғ этаги’`, `‘tog’ etagi’` -> `‘тоғ этаги’`, `'tog' etagi'` -> `'тоғ этаги'`, `'bobo'` -> `'бобо'`, and `‘bobo’` -> `‘бобо’`.
+
+2. **Suffix-validated exception prefix matcher ([translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts))**:
+   - Added `LATIN_SUFFIXES`, `CYRILLIC_SUFFIXES`, and `isValidSuffixChain` (DP segmentation over Uzbek suffix chains including `lar, ning, ni, ga, ka, da, dan, im, ing, i, si, imiz, ingiz, lari, dagi, gacha, cha, li, siz, chi, lik, la, lash, dek, day, ku, mi, chilik`) shared by `matchLatinException` and `matchCyrillicException` via `matchStem`.
+   - `sirkor` -> `сиркор`, `sirkoyi` -> `сиркойи`, `sexr` -> `сехр` now stay rule-based while `sirkka`, `sexlar`, `sentabrda`, `sementlash`, etc. still use the dictionary.
+
+3. **Bidirectional loanword exceptions ([translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts))**:
+   - Added `blits` <-> `блиц`, `seksiya` <-> `секция`, `podyezd` <-> `подъезд` to both `LATIN_STEMS` and `CYRILLIC_STEMS`, and `абзац` -> `abzas` to `CYRILLIC_STEMS` (so `абзацлар` -> `abzaslar`).
+
+4. **Doc comment & regression tests ([translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts), [transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts))**:
+   - Added top-of-file comment in [translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts): `Russian loanword transliteration is dictionary-based; contributions welcome.` (no `README-translit.md` created).
+   - Added 3 regression test blocks in [transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts).
+
+Verification:
+- `npm test`: **39/39 passed** (24 in [transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts), 15 in [numberToWords.test.ts](file:///root/uz-mcp/tests/numberToWords.test.ts)) — PASS
+- `npm run typecheck` (`tsc --noEmit`): exit code 0 — PASS
+

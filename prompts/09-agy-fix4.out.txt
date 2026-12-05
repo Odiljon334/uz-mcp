@@ -1,0 +1,20 @@
+Running baseline `npm test` and `npm run typecheck` before amending `transliterate.ts` and `transliterate.test.ts`.
+Waiting for `npm run typecheck` and `git diff --stat` to finish.
+Amended the Latin→Cyrillic apostrophe contract, top-of-file documentation, and regression tests in [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts) and [transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts).
+
+### Changes
+- **[transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts)**
+  - Updated the top-of-file contract documentation (Rules A–D, the `s–h` separator exception to Rules A/B, the `'obro'` quote-wins note, and that mixed-script input such as `O'збекистон` is out of scope).
+  - Replaced stateless word-end `o'` handling with per-input `QuoteState` (`quoteOpen: boolean`, initialized `false`, reset on blank lines matching `\n[ \t]*\r?\n` and preserved across single `\n`).
+  - Word-start apostrophe-like chars (when `prevKind === "boundary"` and followed by a letter) set `quoteOpen = true` and are kept unchanged.
+  - Updated `isModifierForOG` (with `CLOSING_QUOTE_APOSTROPHES` = `'` and `’`) so word-end `o'`/`O'` closes an open quote (`quoteOpen = false`, unchanged) only when `quoteOpen` is true and the char is `'` or `’`; otherwise `o'`/`O'` converts to `ў`/`Ў` (`obro'` → `обрў`, `mo'` → `мў`). Word-end `g'`/`G'` remains unconditional (`ғ`/`Ғ`).
+  - Handled apostrophe-following-modifier inside a word (`prevKind !== "boundary" && nextIsLetter`, e.g. `mo''jiza` / `MO''JIZA` → `мўъжиза` / `МЎЪЖИЗА`) as `ъ`/`Ъ`, and closed `quoteOpen` on other word-end or closing-capable non-adjacent quote characters.
+  - Kept the `s`/`S` + apostrophe + `h`/`H` separator rule (`Is'hoq`, `Isʼhoq` → `Исҳоқ`) and made no mixed-script code changes.
+- **[transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts)**
+  - Updated the `"obro'"` assertion to `"обрў"`, expanded `Is'hoq` / `Isʼhoq` / `Isʻhoq` / `ISʼHOQ` checks, and added regression tests for `mo'`, `MO'`, `'bobo'`, `‘bobo\nva bobo’`, `‘tog‘ yonbag‘ri’`, `‘ulug‘ zot’`, `'obro'`, blank-line `quoteOpen` resets (`\n\n`, `\r\n\r\n`, `\n  \n`), and round-trips (`обрў`, `обрўли`, `мўъжиза`, `Мўъжиза`, `МЎЪЖИЗА`, `'мўъжиза'`).
+
+### Verification
+- `npm test`: **PASS** — 42/42 tests passed across 2 files ([transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts): 27, [numberToWords.test.ts](file:///root/uz-mcp/tests/numberToWords.test.ts): 15).
+- `npm run typecheck`: **PASS** (`tsc --noEmit` exited 0).
+- `git diff --stat`: only `src/lib/transliterate.ts` and `tests/transliterate.test.ts` changed; no git commit was made and `SPEC.md`, `TODO_PLAN.md`, and `prompts/` were not touched.
+

@@ -1,0 +1,6 @@
+You are the reviewer for uz-mcp (read-only: do NOT modify files). Stage 1 was written by another agent and is uncommitted (new files: package.json, tsconfig.json, src/lib/transliterate.ts, src/lib/numberToWords.ts, tests/*). Spec: SPEC.md and prompts/01-agy-stage1.md.
+Review for CORRECTNESS of Uzbek language rules first, then code bugs:
+- Transliteration: check real words, e.g. Toshkent/Тошкент, shahar/шаҳар, choy/чой, O'zbekiston/Ўзбекистон, g'alaba/ғалаба, Is'hoq/Исҳоқ, yer/ер, Yangiyo'l/Янгийўл, maktab, ta'lim/таълим, sentabr/сентябр, Farg'ona/Фарғона, yuz/юз, YO'L uppercase, a'lo/аъло, mas'ul/масъул, sirk/цирк, Navoiy/Навоий. Ambiguous cases (ts vs ц, e vs э) — state the convention and whether the code handles it sensibly.
+- Number words: 0, 11, 100, 101, 1000, 1001, 10000, 1000000, 1000000000, 999999999999999, negative, bigint, cyrillic output, currency suffix.
+You may run read-only commands (node -e with dynamic import of the TS is not possible; use: npx vitest run, or npx tsx -e if available) to probe actual outputs.
+Output: a list of findings, each = severity (BUG/WRONG-RULE/NIT), file:line, input -> actual -> expected. Then a verdict: PASS or FIX-REQUIRED. Max 400 words. No fluff.

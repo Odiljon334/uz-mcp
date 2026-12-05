@@ -1,0 +1,4 @@
+You are the reviewer for uz-mcp (read-only: do NOT modify files). Your previous review: prompts/02-codex-review1.out.txt. The coder applied fixes; see `git diff` (staged = before fix, working tree = after fix) PLUS the new untracked file src/lib/translitExceptions.ts (git status). Coder report: prompts/03-agy-fix1.out.txt.
+1. Verify each of your 6 findings is actually fixed (probe real outputs, do not trust the report).
+2. Hunt regressions, especially FALSE POSITIVES of the stem-exception dictionary on ordinary Uzbek words: e.g. seksiya? sexr? sirka (vinegar) / sirkada, sementlash, yanvarda, maysa, mayda, maydon, maymun, iyunda, avgust, aktsiya vs aksiya, konsertda, sexlar, sexga, litseyda, and words that merely START with a stem (e.g. may- -> май?). Also round-trips: Toshkent, O'zbekiston, Farg'ona, shahar, ta'lim, Yangiyo'l, 'bobo', MAS'UL.
+Output: findings (severity, file:line, input -> actual -> expected), then verdict PASS or FIX-REQUIRED. Max 300 words.

@@ -1,0 +1,12 @@
+- **WRONG-RULE** [src/lib/transliterate.ts:184](/root/uz-mcp/src/lib/transliterate.ts:184) — `sentabr` → `сентабр` → `сентябр` for the requested pair. `сентябр` and `сентябрь` both produce `sentyabr` → expected `sentabr` under the official Latin spelling rules. [Resolution No. 339](https://www.lex.uz/uz/docs/-1625271)
+- **WRONG-RULE** [src/lib/transliterate.ts:164](/root/uz-mcp/src/lib/transliterate.ts:164) — `sirk` → `сирк` → `цирк`. `atseton` → `атсетон` → `ацетон`. Reverse conversion needs word-specific mappings for both `s` and `ts`. [Uzbek orthography study](https://tsuull.uz/sites/default/files/ozbek_tili_imkoniyatlaridan_amaliy_foydalanish_masalalari.pdf#page=25)
+- **WRONG-RULE** [src/lib/transliterate.ts:268](/root/uz-mcp/src/lib/transliterate.ts:268) — `абзац` → `abzats` → `abzas`. The usual convention gives `s` initially, after consonants, and word-finally, and `ts` after vowels within words. `цирк` → `sirk` and `лицей` → `litsey` work. [Uzbek orthography proceedings](https://www.tsuull.uz/sites/default/files/ozbek_tili_taraqqiyoti_va_xalqaro_hamkorlik_masalalari_toplami.pdf#page=20)
+- **WRONG-RULE** [src/lib/transliterate.ts:190](/root/uz-mcp/src/lib/transliterate.ts:190) — `obyekt` → `обьект` → `объект`. The reverse conversion produces `ob'yekt` per Stage 1’s blanket `ъ` rule. Standard Uzbek Latin uses `obyekt`. [Uzbek spelling textbook](https://lib.jdpu.uz/storage/uploads/files/Yangi%20alifbo%20va%20imlo.%D0%90%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D0%B5%D0%B2%20%D0%AE.pdf#page=36)
+- **BUG** [src/lib/transliterate.ts:131](/root/uz-mcp/src/lib/transliterate.ts:131) — `'bobo'` → `'бобў` → `'бобо'`. The closing quote is consumed.
+- **BUG** [src/lib/transliterate.ts:210](/root/uz-mcp/src/lib/transliterate.ts:210) — `MAS'UL` → `МАСъУЛ` → `МАСЪУЛ`.
+
+The `е`/`э` default is sensible. Cyrillic `е` gives `ye` initially and after vowels or signs, and `e` elsewhere. Cyrillic `э` gives `e`. In reverse, bare `e` defaults to `э` initially and after vowels, and `е` elsewhere. The other requested transliteration examples matched in both directions.
+
+All requested number cases matched, including `1000` → `bir ming`, `1001` → `bir ming bir`, the maximum as both `number` and `bigint`, and negative Cyrillic currency output such as `минус бир минг бир сўм`. Typecheck and all 31 Vitest tests passed using the threads pool.
+
+**FIX-REQUIRED**

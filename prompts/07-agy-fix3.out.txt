@@ -1,0 +1,29 @@
+`npm run typecheck && npm test` is running in the background; waiting for completion.
+### Changes per item
+
+- **A–E (Deterministic apostrophe/quote contract)** in [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts#L120-L315):
+  - Deleted `REAL_OG_END_WORDS`, `extractCurrentWordLower`, `hasClosingQuoteAhead`, `isApostropheForOG`, and `inQuote` state across words/newlines.
+  - Replaced with stateless `isModifierForOG`, updated `extractLatinWordEnd`, and updated `APOSTROPHES` handling in `latinToCyrillicInternal` enforcing:
+    - `ʻ` (U+02BB) and `ʼ` (U+02BC) always act as modifiers after a Latin letter (`o`/`g` -> `ў`/`ғ`, other letters -> `ъ`).
+    - Inside a word (Latin letter before and after): modifier (`o` -> `ў`, `g` -> `ғ`, otherwise `ъ`).
+    - At word end after `g`/`G`: modifier -> `ғ`/`Ғ`.
+    - At word end after `o`/`O` (for `' ‘ ’ \``), at word start, or not adjacent to a Latin letter: kept unchanged as punctuation.
+    - No cross-word or cross-line quote state.
+- **F (Suffix chains & additions)** in [translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts#L51-L115):
+  - Retained `isValidSuffixChain` multi-suffix matching and added `miz`, `mizda`, `dir` (plus Cyrillic `миз`, `мизда`, `дир`) alongside existing `imiz`, `ingiz`, `dagi`, `si`, `ni`, `lari` (`имиз`, `ингиз`, `даги`, `си`, `ни`, `лари`).
+- **G (Hard sign case)** in [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts#L308-L309) and [translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts#L155-L250):
+  - `latinToCyrillicInternal` uppercases `ъ` only when both `prevChar` and `next` are uppercase.
+  - `applyStemCase` now aligns digraphs (`ye`, `yu`, `ya`, `yo`, `ts`, `sh`, `ch`) to Cyrillic targets and resolves `ъ`/`ь` case from neighbours (uppercase only when both adjacent output chars are uppercase), fixing `podYezd` -> `подъЕзд`.
+- **H (Dictionary entries)** in [translitExceptions.ts](file:///root/uz-mcp/src/lib/translitExceptions.ts#L34-L49):
+  - Added `kompyuter` <-> `компьютер` and `shpris` <-> `шприц` to `LATIN_STEMS` and `CYRILLIC_STEMS`.
+- **I (Top doc comment)** in [transliterate.ts](file:///root/uz-mcp/src/lib/transliterate.ts#L1-L13):
+  - Added top-of-file JSDoc documenting contract A–E and the `‘TOG’` ambiguity limitation.
+- **Regression tests** in [transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts#L168-L391):
+  - Updated `obro'` expectation under rule D (`obro'` -> `обро'`, `obroʻ` -> `обрў`) and added regression tests for every expected line (`‘tog‘ yonbag‘ri’`, `‘ulug‘ zot’`, `‘bobo\nva bobo’`, `'bobo'`, `togʻ`, `yog'`, `O'zbekiston`, `ta'lim`, `aksiyamizda`, `obyektimizdir`, `podYezd`, `MAS'UL`, `kompyuter` <-> `компьютер`, `shpris` <-> `шприц`, plus chained-suffix and mixed-case probes).
+
+### Verification
+
+- `npm run typecheck`: **PASS** (exit code 0)
+- `npm test`: **PASS** — **41 / 41 passed** across 2 test files (`tests/transliterate.test.ts`: 26 tests, `tests/numberToWords.test.ts`: 15 tests)
+- `SPEC.md`, `TODO_PLAN.md`, `prompts/` untouched; no git commit performed.
+
