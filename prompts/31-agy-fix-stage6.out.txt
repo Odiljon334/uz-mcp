@@ -1,0 +1,22 @@
+Running `npm test`, `npm run build`, and `npm pack --dry-run` now and waiting for completion.
+Fixed all 6 bugs and the NIT in [README.md](file:///root/uz-mcp/README.md) and [CONTRIBUTING.md](file:///root/uz-mcp/CONTRIBUTING.md) without touching `SPEC.md`, `TODO_PLAN.md`, `KNOWN_ISSUES.md`, or `prompts/`, and without committing.
+
+### Changes Made
+
+- **[README.md](file:///root/uz-mcp/README.md)**
+  1. **Calendar coverage (EN [L83](file:///root/uz-mcp/README.md#L83) & UZ [L174](file:///root/uz-mcp/README.md#L174))**: Clarified that fixed statutory holidays are verified from `2000-01-01` (Art. 131 before `2023-04-30`, Art. 208 from `2023-04-30`); movable Hayit dates, presidential decree transfers/additional days, and weekend rollovers are verified for `2023–2026`; outside `2023–2026` (`2000+`), year queries keep fixed holidays while `known`, `movable.known`, and `decrees.known` are `false` (and non-fixed-holiday dates return `verified: false`, `working: null`); before `2000-01-01`, all date checks return `verified: false` (`working: null`) and year queries return `known: false` with empty lists.
+  2. **`validate_id` warnings vs failures (EN [L85](file:///root/uz-mcp/README.md#L85) & UZ [L176](file:///root/uz-mcp/README.md#L176))**: Separated `valid: false` invalid-input failures from `valid: true` with non-empty `warnings` (such as shared `+998 70` or unknown 2-digit operator codes).
+  3. **`convert_currency` `UZS`↔`UZS` qualification (EN [L86](file:///root/uz-mcp/README.md#L86) & UZ [L177](file:///root/uz-mcp/README.md#L177))**: Documented that CBU rates are fetched for the effective rate date on all other pairs, while `UZS`↔`UZS` uses rate `1` for the requested (or current Tashkent) date without contacting CBU.
+  4. **Cursor link (EN [L25](file:///root/uz-mcp/README.md#L25) & UZ [L120](file:///root/uz-mcp/README.md#L120))**: Updated both Cursor links to `https://cursor.com/guides/coding-agent-mcp` while keeping the JSON snippets intact.
+  5. **Absolute GitHub links (EN [L79-L98](file:///root/uz-mcp/README.md#L79-L98) & UZ [L170-L189](file:///root/uz-mcp/README.md#L170-L189))**: Converted `src/data/SOURCES.md`, `KNOWN_ISSUES.md`, `CONTRIBUTING.md`, and `LICENSE` links in both languages to `https://github.com/Odiljon334/uz-mcp/blob/main/...`.
+  6. **NIT — Uzbek opening phrase ([L104](file:///root/uz-mcp/README.md#L104))**: Added `taqdim etuvchi` before `MCP (Model Context Protocol) serveri.`
+
+- **[CONTRIBUTING.md](file:///root/uz-mcp/CONTRIBUTING.md)**
+  - **Node requirement ([L5](file:///root/uz-mcp/CONTRIBUTING.md#L5))**: Specified Node.js `^20.19.0 || >=22.12.0` for contributor dev tooling (Vitest 3 / Vite 7) and `>=20.10` for runtime users.
+
+### Verification
+
+- `npm test`: **PASS** — 7 test files, 154/154 tests passed.
+- `npm run build`: **PASS** — `tsc` + `postbuild` exited 0.
+- `npm pack --dry-run`: **PASS** — unchanged tarball contents (23 files: `LICENSE`, `README.md`, `dist/...`, `package.json`).
+

@@ -1,0 +1,11 @@
+- **BUG** [README.md:174](/root/uz-mcp/README.md:174) The Uzbek calendar section says dates outside 2023–2026 return unknown, but fixed holidays such as `2022-03-21` return `verified: true`. Clarify which year and date queries return unknown, and mention rollover coverage.
+- **BUG** [README.md:85](/root/uz-mcp/README.md:85) Shared `+998 70` numbers can return `valid: true` with a warning. Describe warnings separately from validation failures.
+- **BUG** [README.md:86](/root/uz-mcp/README.md:86), [README.md:177](/root/uz-mcp/README.md:177) UZS-to-UZS conversion uses rate `1` and the requested or current Tashkent date without contacting CBU. Qualify the rate-source claim.
+- **BUG** [README.md:25](/root/uz-mcp/README.md:25), [README.md:120](/root/uz-mcp/README.md:120) The Cursor citation redirects to Grok Build. Keep the working snippet and link to the [official Cursor MCP guide](https://cursor.com/guides/coding-agent-mcp).
+- **BUG** [CONTRIBUTING.md:5](/root/uz-mcp/CONTRIBUTING.md:5) Node `>=20.10` understates the locked Vite 7 development requirement. Document Node `^20.19.0 || >=22.12.0` for contributors. [Vite 7 documentation](https://v7.vite.dev/guide/)
+- **BUG** [README.md:79](/root/uz-mcp/README.md:79) The source, limitations, and contribution links target files absent from the npm package. Use absolute GitHub links in both languages.
+- **NIT** [README.md:104](/root/uz-mcp/README.md:104) Add `taqdim etuvchi` before `MCP serveri` to complete the Uzbek opening phrase.
+
+Typecheck and all 154 tests passed. All five offline examples matched over headless stdio. The SDK smoke closed in this sandbox, and live CBU calls and the GitHub matrix remain unverified. Both action tags exist. [Checkout v7](https://github.com/actions/checkout/releases/tag/v7), [Setup Node v7](https://github.com/actions/setup-node/releases/tag/v7)
+
+**FIX-REQUIRED**

@@ -1,0 +1,42 @@
+Verification suite (`typecheck`, `test`, `build`, `smoke.mjs`, `npm pack --dry-run`) is running in the background; waiting for completion.
+Stage 6 complete. No server/library behavior changed; `SPEC.md`, `TODO_PLAN.md`, `KNOWN_ISSUES.md`, and `prompts/` left untouched; no commit, push, or publish performed.
+
+### Files Created / Modified
+
+- [README.md](file:///root/uz-mcp/README.md) — English + full `O'zbekcha` documentation, 7-tool table with outputs captured from `node dist/index.js`, verified install snippets (Claude Code, Cursor, OpenAI Codex CLI, Gemini CLI) with official doc links, verification policy (`src/data/SOURCES.md`), known limitations (`KNOWN_ISSUES.md`), contributing, MIT license.
+- [LICENSE](file:///root/uz-mcp/LICENSE) — MIT, Copyright (c) 2026 Odiljon334.
+- [CONTRIBUTING.md](file:///root/uz-mcp/CONTRIBUTING.md) — dev setup, instructions for adding transliteration exceptions, regions/SOATO entries, and holiday years (source URL required), PR checklist.
+- [CHANGELOG.md](file:///root/uz-mcp/CHANGELOG.md) — `0.1.0` initial release entry.
+- [.github/workflows/ci.yml](file:///root/uz-mcp/.github/workflows/ci.yml) — `push` (`main`, `master`) + `pull_request`, Node `20.x`/`22.x`/`24.x` on `ubuntu-latest`, `actions/checkout@v7`, `actions/setup-node@v7`, runs `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, `node scripts/smoke.mjs`.
+- [.github/ISSUE_TEMPLATE/bug_report.md](file:///root/uz-mcp/.github/ISSUE_TEMPLATE/bug_report.md) — bug report template.
+- [.github/ISSUE_TEMPLATE/data_correction.md](file:///root/uz-mcp/.github/ISSUE_TEMPLATE/data_correction.md) — data correction template requiring an official source URL.
+- [package.json](file:///root/uz-mcp/package.json) — added `keywords`, `author`, `homepage`, `repository`, `bugs`, `files: ["dist", "README.md", "LICENSE"]`, `prepublishOnly: "npm run typecheck && npm test && npm run build"`; kept `version: "0.1.0"` and `license: "MIT"`.
+
+### Verification Results
+
+| Check | Result | Details |
+| --- | --- | --- |
+| `npm run typecheck` | PASS | `tsc --noEmit` exited 0 |
+| `npm test` | PASS | 7 test files, 154/154 tests passed (`vitest run`) |
+| `npm run build` | PASS | `tsc` + `postbuild` chmod `0755` on `dist/index.js` |
+| `node scripts/smoke.mjs` | PASS | Connected over stdio, listed 7 tools, verified `transliterate`, `validate_id`, `uz_regions` |
+| `python3 -c 'import yaml; ...'` | PASS | `.github/workflows/ci.yml` parsed as valid YAML |
+| `npm pack --dry-run` | PASS | 23 files (`38.1 kB` packed / `188.2 kB` unpacked); excludes `tests/`, `prompts/`, `scripts/`, `src/`, `fixtures/` |
+
+#### `npm pack --dry-run` Contents (23 files)
+
+- `LICENSE`
+- `README.md`
+- `package.json`
+- `dist/data/calendar.json`
+- `dist/data/regions.json`
+- `dist/index.d.ts`, `dist/index.js`
+- `dist/server.d.ts`, `dist/server.js`
+- `dist/lib/calendar.d.ts`, `dist/lib/calendar.js`
+- `dist/lib/cbu.d.ts`, `dist/lib/cbu.js`
+- `dist/lib/numberToWords.d.ts`, `dist/lib/numberToWords.js`
+- `dist/lib/regions.d.ts`, `dist/lib/regions.js`
+- `dist/lib/transliterate.d.ts`, `dist/lib/transliterate.js`
+- `dist/lib/translitExceptions.d.ts`, `dist/lib/translitExceptions.js`
+- `dist/lib/validate.d.ts`, `dist/lib/validate.js`
+
