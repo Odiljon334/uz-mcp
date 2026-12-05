@@ -1,0 +1,8 @@
+- **BUG** [src/server.ts:259](/root/uz-mcp/src/server.ts:259) `validate_id({kind:"phone",value:"abc"})` → successful MCP response with `valid:false`. PINFL, STIR, and passport behave the same way. Expected `isError:true` with the validation reason.
+- **BUG** [src/server.ts:283](/root/uz-mcp/src/server.ts:283) `uz_regions({qurey:"Urgut"})` → lists all 14 regions. Expected `isError:true` for the unknown field, consistent with the advertised `additionalProperties:false`.
+- **BUG** [src/server.ts:381](/root/uz-mcp/src/server.ts:381) `uz_calendar({year:2030})` → fixed holidays only, `known:false`. The description promises all holidays and decree adjustments. Expected it to state the verified coverage and what the tool returns outside it.
+- **NIT** [src/server.ts:214](/root/uz-mcp/src/server.ts:214) `currency:true` → correctly emits `so'm`, while the description displays `so\'m`. Expected `so'm` in both.
+
+153 tests passed with Vitest’s thread pool and cache disabled. Typecheck passed, and in-memory build output matched `dist`. Independent stdio probes checked all seven schemas, large integers, and recovery after bad calls. Stdout contained only MCP messages. The sandbox blocked build writes and the SDK smoke script’s child pipes. npm’s pack library verified the executable shebang entry and both data JSON files, with no tests, prompts, or fixtures. The live USD→UZS tool call hit a sandbox DNS failure. [CBU’s endpoint responded separately](https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/).
+
+**FIX-REQUIRED**

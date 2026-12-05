@@ -6,8 +6,12 @@
   "bin": {
     "uz-mcp": "dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
+    "postbuild": "node -e \"import('node:fs').then((fs)=>{try{fs.chmodSync('dist/index.js',0o755)}catch{}})\"",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

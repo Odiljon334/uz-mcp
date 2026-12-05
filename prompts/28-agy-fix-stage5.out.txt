@@ -1,0 +1,21 @@
+Running `npm test`, typecheck, build, and smoke verification; waiting for the test suite to finish.
+Re-running `npm test`, typecheck, build, and smoke script after fixing the `warnings` field assertion.
+
+### Changes
+- **[src/server.ts](file:///root/uz-mcp/src/server.ts)**
+  - **Strict input schemas (Finding 2)**: Converted all 7 tool `inputSchema` definitions (`cbu_exchange_rates`, `convert_currency`, `transliterate`, `number_to_words_uz`, `validate_id`, `uz_regions`, `uz_calendar`) from raw shapes to `z.object(...).strict()` so `additionalProperties: false` is enforced and unknown fields trigger `isError: true` naming the unrecognized key(s).
+  - **`validate_id` description (Finding 1)**: Kept `valid: false` as a successful validation response and updated the description to explicitly state: `"Returns valid:false with reasons for invalid input; isError is only for malformed requests."`
+  - **`uz_calendar` coverage disclosure (Finding 3)**: Updated the tool and `year` parameter descriptions to state that fixed statutory holidays are verified from `2000`, while movable holidays (Ramazon/Qurbon Hayit) and presidential decree transfers/rollovers are verified only for `2023-2026`, with `known:false` (and `verified:false` / `working:null` for non-holiday date checks) returned outside that range.
+  - **`number_to_words_uz` escaping (NIT)**: Fixed `'so\\'m'` to `'so'm'` in both the tool description and the `currency` parameter description.
+- **[tests/server.test.ts](file:///root/uz-mcp/tests/server.test.ts)**
+  - Verified `additionalProperties: false` on all 7 tools' JSON schemas, `'so'm'` (without `\'`) in `number_to_words_uz` descriptions, the `validate_id` description text, and `2023-2026` + `known:false` in `uz_calendar` description.
+  - Added `rejects unknown fields with isError:true naming the unknown field for every tool` testing all 7 tools (including `uz_regions({ qurey: "Urgut" })`).
+  - Added assertions for `validate_id({ kind: "phone", value: "abc" })` returning `valid: false` with non-empty `warnings` (`isError` not true).
+  - Added assertions for `uz_calendar({ year: 2030 })` returning `known: false`, `movable.known: false`, `decrees.known: false`, and 7 fixed holidays.
+
+### Verification
+- `npm test`: **PASS** — 7 test files, **154/154 tests passed** (0 failed).
+- `npm run typecheck` (`tsc --noEmit`): **PASS**.
+- `npm run build` (`tsc` + `postbuild`): **PASS**.
+- `node scripts/smoke.mjs`: **PASS** — connected over stdio to `dist/index.js`, listed 7 tools, ran `transliterate`, `validate_id`, and `uz_regions`.
+

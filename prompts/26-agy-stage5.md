@@ -1,0 +1,8 @@
+You are the coder for uz-mcp. Read SPEC.md. Do ONLY stage 5: the MCP server.
+1. src/server.ts: createServer() using @modelcontextprotocol/sdk (McpServer + zod schemas) registering these tools with clear descriptions written for an LLM (when to use, examples):
+   cbu_exchange_rates(currency?, date?), convert_currency(amount, from, to, date?), transliterate(text, to: 'cyrillic'|'latin'), number_to_words_uz(number (string or number, to allow big values), script?, currency?), validate_id(kind: 'phone'|'pinfl'|'stir'|'passport', value), uz_regions(query?, region?) (list regions / districts of a region / search), uz_calendar(date? | year?, week?: 5|6).
+   Each tool returns structured JSON as text content; errors -> isError:true with a human-readable message (never crash the server).
+2. src/index.ts: #!/usr/bin/env node, stdio transport, starts createServer(). Ensure dist/index.js is executable after build (add a postbuild script using node to chmod, cross-platform safe) and package.json "files" includes dist.
+3. tests/server.test.ts: use the SDK's in-memory transport / Client to call EVERY tool at least once (cbu tools with a mocked fetch injected via createServer({ fetch })), plus an error case per tool, plus listTools returns 7 tools with input schemas.
+4. Real smoke test: after npm run build, run a script (scripts/smoke.mjs) that spawns `node dist/index.js` over stdio with the SDK Client, lists tools and calls transliterate + validate_id + uz_regions, prints results, exits 0. Run it.
+Run npm test, npm run typecheck, npm run build, node scripts/smoke.mjs until all pass. Do NOT git commit. Do not touch SPEC.md, TODO_PLAN.md, KNOWN_ISSUES.md, prompts/. Print files, tool list, smoke output (short), test count, pass/fail.

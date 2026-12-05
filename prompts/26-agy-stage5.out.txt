@@ -1,0 +1,37 @@
+Running typecheck and build, waiting for completion.
+Running `npm test` and `node scripts/smoke.mjs`, waiting for results.
+Re-running `npm test`, `npm run typecheck`, `npm run build`, and `node scripts/smoke.mjs` after fixing those two assertions.
+Stage 5 (MCP server) implemented and verified.
+
+### Files
+- [src/server.ts](file:///root/uz-mcp/src/server.ts) — `createServer({ fetch? })` registering all 7 MCP tools with Zod schemas, structured JSON text responses, and `isError: true` error handling.
+- [src/index.ts](file:///root/uz-mcp/src/index.ts) — `#!/usr/bin/env node` stdio entrypoint connecting `createServer()` over `StdioServerTransport`.
+- [package.json](file:///root/uz-mcp/package.json) — added `"files": ["dist"]` and cross-platform `"postbuild"` `chmodSync('dist/index.js', 0o755)`.
+- [tests/server.test.ts](file:///root/uz-mcp/tests/server.test.ts) — in-memory `Client` + `InMemoryTransport` tests covering `listTools` (7 tools + schemas), happy paths, mocked `fetch` for CBU tools, and an error case for every tool.
+- [scripts/smoke.mjs](file:///root/uz-mcp/scripts/smoke.mjs) — spawns `node dist/index.js` over stdio with `StdioClientTransport`, verifies 7 tools, calls `transliterate`, `validate_id`, and `uz_regions`.
+
+### Registered Tools (7)
+1. `cbu_exchange_rates(currency?, date?)`
+2. `convert_currency(amount, from, to, date?)`
+3. `transliterate(text, to)`
+4. `number_to_words_uz(number, script?, currency?)`
+5. `validate_id(kind, value)`
+6. `uz_regions(query?, region?)`
+7. `uz_calendar(date? | year?, week?)`
+
+### Smoke Output (`node scripts/smoke.mjs`)
+```json
+{
+  "tools": ["cbu_exchange_rates", "convert_currency", "transliterate", "number_to_words_uz", "validate_id", "uz_regions", "uz_calendar"],
+  "transliterate": { "to": "cyrillic", "result": "Ўзбекистон" },
+  "validate_id": { "kind": "phone", "valid": true, "normalized": "+998901234567", "details": { "type": "mobile", "code": "90", "operator": "Beeline", "region": null }, "warnings": [] },
+  "uz_regions": { "count": 1, "top": { "soato": "1726294", "name_uz": "Chilonzor tumani", "score": 0.96 } }
+}
+```
+
+### Verification Results
+- `npm test`: **PASS** — 7 test files, **153 / 153 tests passed** (including 8 tests in [tests/server.test.ts](file:///root/uz-mcp/tests/server.test.ts)).
+- `npm run typecheck`: **PASS**.
+- `npm run build`: **PASS** (`dist/index.js` permissions `-rwxr-xr-x`).
+- `node scripts/smoke.mjs`: **PASS** (exit code 0).
+
