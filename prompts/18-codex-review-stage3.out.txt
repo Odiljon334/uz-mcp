@@ -1,0 +1,9 @@
+- **BUG** [src/lib/cbu.ts:332](/root/uz-mcp/src/lib/cbu.ts:332) — HTTP 200 headers arrive and the body stalls → the request stays pending past 10 seconds with the signal unaborted → abort and return `CbuError(TIMEOUT)`.
+- **BUG** [src/lib/cbu.ts:342](/root/uz-mcp/src/lib/cbu.ts:342) — Connection resets while reading the HTTP 200 body → `INVALID_JSON` after one attempt → retry the network failure once.
+- **BUG** [src/lib/cbu.ts:355](/root/uz-mcp/src/lib/cbu.ts:355) — 1.50 USD at 12,084.47 UZS/USD → 18,126.70 UZS → 18,126.71 UZS. `Number.MAX_VALUE` UZS→UZS also returns `Infinity` despite the exact result being representable.
+- **BUG** [src/lib/cbu.ts:267](/root/uz-mcp/src/lib/cbu.ts:267) — USD quote with `Rate: "0"` → UZS→USD returns `Infinity` → reject with `INVALID_RESPONSE`.
+- **BUG** [src/lib/cbu.ts:204](/root/uz-mcp/src/lib/cbu.ts:204) — Weekend quote with a missing `Date` → reports the requested Sunday as `rate_date` → reject the response because the effective date is unknown. [CBU field documentation](https://cbu.uz/uz/arkhiv-kursov-valyut/veb-masteram/)
+
+Typecheck and all 109 tests passed with global `fetch` blocked in test workers. Fixture probes confirmed nominal normalization, cross conversions, weekend effective dates when supplied, Tashkent midnight validation, cache isolation and expiry, and no retry on HTTP 404. Live JSON endpoints were unreachable.
+
+**FIX-REQUIRED**

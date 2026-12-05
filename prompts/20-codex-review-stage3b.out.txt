@@ -1,0 +1,6 @@
+- A stalled HTTP 200 body aborted after 10 seconds with `TIMEOUT`. A body reset retried exactly once. Malformed JSON and HTTP 404 each took one attempt.
+- 1.50 USD at 12,084.47 converted to 18,126.71 UZS. Negative ties, nominal-adjusted rounding, and cross rates matched expectations. Same-currency conversions preserved `Number.MAX_VALUE`, and non-finite amounts returned `INVALID_AMOUNT`.
+- Zero, negative, and NaN rates, nonpositive nominals, and missing or invalid effective dates returned `INVALID_RESPONSE`.
+- No regressions in the earlier probes. Typecheck and all 114 tests passed using Vitest’s thread pool with network fetch blocked.
+
+**PASS**

@@ -1,0 +1,14 @@
+Running `npm test && npm run typecheck`; waiting for completion.
+Fixed all 5 findings from [18-codex-review-stage3.out.txt](file:///root/uz-mcp/prompts/18-codex-review-stage3.out.txt) in [cbu.ts](file:///root/uz-mcp/src/lib/cbu.ts) and added 5 regression tests (mocked `fetch` only) in [cbu.test.ts](file:///root/uz-mcp/tests/cbu.test.ts).
+
+### Changes
+1. **Whole-request timeout** ([cbu.ts](file:///root/uz-mcp/src/lib/cbu.ts)): Kept the `AbortController` timer alive in `fetchJsonWithRetry` across `fetchFn`, body reading (`response.text()` / `response.json()`), and `JSON.parse`, clearing it in `finally`; added `raceWithAbort` so a stalled HTTP 200 body aborts at 10s and throws `CbuError` (`TIMEOUT`).
+2. **Body-read error retry vs parse failure** ([cbu.ts](file:///root/uz-mcp/src/lib/cbu.ts)): Stream/network failures while reading the HTTP 200 body (`BodyReadError`) retry once (`MAX_NETWORK_RETRIES = 1`) and throw `NETWORK_ERROR` if exhausted; `JSON.parse` / `SyntaxError` failures on a received body throw `INVALID_JSON` without retry; non-200 HTTP responses (`4xx`/`5xx`) throw `HTTP_ERROR` without retry.
+3. **Exact decimal BigInt math & same-currency behavior** ([cbu.ts](file:///root/uz-mcp/src/lib/cbu.ts)): Replaced float math with `DecimalFraction` (`BigInt` numerator/denominator) via `parseDecimalToFraction`, `divFractions`, `mulDivFractions`, and `roundFractionHalfUpToTwoDecimals` (HALF-UP to 2 decimals, so `1.50` USD @ `12084.47` -> `18126.71`); same-currency conversions (`from === to`) return `options.amount` unchanged (preserving `Number.MAX_VALUE`); non-finite amounts (`NaN`, `±Infinity`) throw `INVALID_AMOUNT`.
+4. **Rate and Nominal bounds** ([cbu.ts](file:///root/uz-mcp/src/lib/cbu.ts)): Validated `Nominal > 0`, `Rate > 0`, and finite `rate > 0` in `parseCbuPayload`, throwing `CbuError` (`INVALID_RESPONSE`) for `0`, negative, or `NaN` values.
+5. **Missing or invalid effective rate date** ([cbu.ts](file:///root/uz-mcp/src/lib/cbu.ts)): Removed `fallbackDate` in `parseCbuResponseDate` and `parseCbuPayload`; rows missing a parseable calendar `Date` (`DD.MM.YYYY` or `YYYY-MM-DD`) throw `CbuError` (`INVALID_RESPONSE`, `"CBU API response effective rate date missing or invalid."`).
+
+### Verification
+- `npm test` (`vitest run`): **PASS** — 4 test files passed, **114 tests passed** (20 in [cbu.test.ts](file:///root/uz-mcp/tests/cbu.test.ts), 27 in [transliterate.test.ts](file:///root/uz-mcp/tests/transliterate.test.ts), 52 in [validate.test.ts](file:///root/uz-mcp/tests/validate.test.ts), 15 in [numberToWords.test.ts](file:///root/uz-mcp/tests/numberToWords.test.ts)).
+- `npm run typecheck` (`tsc --noEmit`): **PASS** (exit code 0).
+

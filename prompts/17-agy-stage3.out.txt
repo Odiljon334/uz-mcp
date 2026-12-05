@@ -1,0 +1,15 @@
+Waiting for `npm run typecheck` and `git status` to finish.
+### Files
+- [cbu.ts](file:///root/uz-mcp/src/lib/cbu.ts) — `getRates`, `convertCurrency`, `CbuError`, `clearCbuCache` (10s `AbortController` timeout, 1 retry on network error, 1h URL-keyed in-memory cache, `Asia/Tashkent` date validation, comma/dot number parsing, UZS base & cross-rate conversion rounded to 2 decimals).
+- [cbu.test.ts](file:///root/uz-mcp/tests/cbu.test.ts) — 15 unit tests using mocked `fetch` and local fixtures (zero network calls).
+- [cbu-all.json](file:///root/uz-mcp/tests/fixtures/cbu-all.json) — 5 real currency objects (`USD`, `EUR`, `RUB`, `JPY`, `IDR`) saved from `https://cbu.uz/uz/arkhiv-kursov-valyut/json/`.
+- [cbu-usd-2024-11-15.json](file:///root/uz-mcp/tests/fixtures/cbu-usd-2024-11-15.json) — real response saved from `https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2024-11-15/`.
+
+### Observed CBU API Response Shape
+- All 4 endpoints return a JSON array of objects (74 items for `/json/`; 1 item for `/json/USD/` and `/json/USD/2024-11-15/`; `[]` with HTTP 200 for unknown currency `/json/XYZ/`; weekend dates like `2024-11-17` return the prior published business date `15.11.2024`).
+- Observed keys per object: `id` (number), `Code` (string), `Ccy` (string), `CcyNm_RU` (string), `CcyNm_UZ` (string), `CcyNm_UZC` (string), `CcyNm_EN` (string), `Nominal` (numeric string, e.g. `"1"` or `"10"` for `IDR`/`IRR`/`VND`), `Rate` (numeric string, e.g. `"12084.47"`), `Diff` (numeric string, e.g. `"-0.48"`), `Date` (`"DD.MM.YYYY"`, e.g. `"05.12.2026"`).
+
+### Verification
+- `npm test`: **PASS** — 4 test files, **109/109 tests passed** (`tests/cbu.test.ts`: **15/15 passed**).
+- `npm run typecheck`: **PASS** (`tsc --noEmit` exited 0).
+
