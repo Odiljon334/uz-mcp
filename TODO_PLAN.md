@@ -6,4 +6,4 @@
 - [x] 4. uz_regions + uz_calendar (static data)
 - [x] 5. MCP server wiring + real stdio smoke test (Claude Code'ga ulash)
 - [x] 6. README (en+uz), LICENSE, CI (GitHub Actions), npm publish tayyorlash
-- [ ] 7. GitHub push + tarqatish (foydalanuvchi bilan kelishib)
+- [x] 7. GitHub push + npm publish (tarqatish — foydalanuvchi)
